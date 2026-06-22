@@ -2,13 +2,19 @@
 	import { getPokemon } from '$lib/api/pokemon';
 	import PokemonCard from '$lib/components/PokemonCard.svelte';
 
-	let team = $state([]);
+  let team = $state([]);
+  let search = $state('');
+  let loading = $state(false);
+  let error = $state(null);
 
-	async function addPokemon() {
-		const pokemon = await getPokemon('espeon');
-
-		team = [...team, pokemon];
-	}
+  async function addPokemon() {
+    const pokemon = await getPokemon(search);
+    if (team.some((p) => p.id === pokemon.id)) {
+      return;
+    }
+    if (team.length >= 6) return;
+    team = [...team, pokemon];
+  }
 </script>
 
 <svelte:head>
@@ -19,8 +25,6 @@
 	<h1>Pokémon Team Showcase</h1>
 
 	<h2>My Team</h2>
-
-	<p>Pokémon no time: {team.length}</p>
 
 	<div class="team-grid">
 		{#each team as pokemon}
@@ -36,10 +40,11 @@
 		type="text"
 		placeholder="Search Pokémon"
 		class="search"
+    bind:value={search}
 	/>
 
 	<button onclick={addPokemon}>
-		Load Espeon
+		Search Pokémon
 	</button>
 </div>
 
