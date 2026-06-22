@@ -15,13 +15,22 @@
   import {
     MAX_TEAM_SIZE,
     POKEMON_TYPES,
-    REGIONS } from '$lib/constants/pokemon';
+    REGIONS
+  } from '$lib/constants/pokemon';
+
+  import {
+    matchesRegion
+  } from '$lib/utils/pokemonFilters';
 
 	let team = $state([]);
 	let search = $state('');
 	let allPokemon = $state([]);
 	let selectedType = $state('all');
   let selectedRegion = $state('all');
+  let hasActiveFilters = $derived(
+    selectedType !== 'all' ||
+    selectedRegion !== 'all'
+  );
 
 	onMount(async () => {
 		allPokemon = await getAllPokemon();
@@ -45,10 +54,31 @@
 
       return (
         matchesSearch &&
-        matchesRegion(pokemon)
+        matchesRegion(
+          pokemon,
+          selectedRegion
+        )
       );
     })
   );
+
+  async function filterByType(type) {
+    selectedType = type;
+    if (type === 'all') {
+      allPokemon =
+        await getAllPokemon();
+      return;
+    }
+    allPokemon =
+      await getPokemonByType(type);
+  }
+
+  async function clearFilters() {
+    selectedType = 'all';
+    selectedRegion = 'all';
+
+    allPokemon = await getAllPokemon();
+  }
 
 	async function addPokemonByName(name) {
 		const pokemon = await getPokemon(name);
@@ -74,61 +104,6 @@
 			(pokemon) => pokemon.id !== id
 		);
 	}
-
-	async function filterByType(type) {
-		selectedType = type;
-
-		if (type === 'all') {
-			allPokemon =
-				await getAllPokemon();
-			return;
-		}
-
-		allPokemon =
-			await getPokemonByType(type);
-	}
-
-  function matchesRegion(pokemon) {
-    if (selectedRegion === 'all') {
-      return true;
-    }
-
-    const id = Number(
-      pokemon.url.split('/').filter(Boolean).pop()
-    );
-
-    switch (selectedRegion) {
-      case 'kanto':
-        return id >= 1 && id <= 151;
-
-      case 'johto':
-        return id >= 152 && id <= 251;
-
-      case 'hoenn':
-        return id >= 252 && id <= 386;
-
-      case 'sinnoh':
-        return id >= 387 && id <= 493;
-
-      case 'unova':
-        return id >= 494 && id <= 649;
-
-      case 'kalos':
-        return id >= 650 && id <= 721;
-
-      case 'alola':
-        return id >= 722 && id <= 809;
-
-      case 'galar':
-        return id >= 810 && id <= 905;
-
-      case 'paldea':
-        return id >= 906;
-
-      default:
-        return true;
-    }
-  }
 </script>
 
 <svelte:head>
@@ -184,7 +159,7 @@
               filterByType(e.target.value)
             }
           >
-            {#each POKEMON_TYPES as type}
+            {#each POKEMON_TYPES as type, t (t)}
               <option value={type.value}>
                 {type.label}
               </option>
@@ -211,6 +186,15 @@
 
         </div>
 
+        <!-- Clear Filters -->
+         {#if hasActiveFilters}
+          <button
+            class="clear-filters"
+            onclick={clearFilters}
+          >
+            Clear Filters
+          </button>
+        {/if}
       </div>
     </div>
   
@@ -314,6 +298,20 @@
     transform: translateY(-50%);
     pointer-events: none;
     color: #6b7280;
+  }
+
+  .clear-filters {
+    border: none;
+    background: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: .2s;
+  }
+
+  .clear-filters:hover {
+    opacity: .5;
   }
 
   /* Responsive */
