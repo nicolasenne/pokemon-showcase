@@ -9,23 +9,28 @@
   let team = $state([]);
   let search = $state('');
   let allPokemon = $state([]);
+  const MAX_TEAM_SIZE = 6;
+
   onMount(async () => {
       allPokemon = await getAllPokemon();
     });
 
   let emptySlots = $derived(
-	  Math.max(0, 6 - team.length)
+    Math.max(0, MAX_TEAM_SIZE - team.length)
+  );
+
+  let normalizedSearch = $derived(
+    search.trim().toLowerCase()
   );
 
   let filteredPokemon = $derived(
-    search.length === 0
+    !normalizedSearch
       ? allPokemon
-      : allPokemon
-          .filter((pokemon) =>
-            pokemon.name.includes(
-              search.toLowerCase()
-            )
+      : allPokemon.filter((pokemon) =>
+          pokemon.name.includes(
+            normalizedSearch
           )
+        )
   );
 
   async function addPokemonByName(name) {
@@ -35,7 +40,7 @@
       return;
     }
 
-    if (team.length >= 6) {
+    if (team.length >= MAX_TEAM_SIZE) {
       return;
     }
     team = [...team, pokemon];
@@ -102,9 +107,11 @@
       {/each}
     </div>
    </div>
+   
 </div>
 
 <style>
+  /* Layout */
   .container {
     max-width: 1600px;
     margin: 0 auto;
@@ -114,17 +121,18 @@
     gap: 2rem;
   }
 
+  /* Hero */
   .hero h1 {
     font-size: 1.5rem;
     letter-spacing: 2px;
   }
-
   .hero p {
     color: #6b7280;
     font-size: .9rem;
     margin: 0;
   }
 
+  /* Team */
 	.team-grid {
 		display: grid;
 		grid-template-columns: repeat(6, 1fr);
@@ -132,7 +140,7 @@
 		margin-bottom: 2rem;
 	}
 
-
+  /* Pokédex */
   .pokedex-grid {
     display: grid;
     grid-template-columns:

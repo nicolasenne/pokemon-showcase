@@ -35,7 +35,7 @@
 		width: 100%;
 		padding: 1rem 1rem 1rem 3rem;
 		border: 1px solid #e5e7eb;
-		border-radius: 16px;
+		border-radius: 12px;
 		background: white;
 		font-size: 1rem;
 	}
