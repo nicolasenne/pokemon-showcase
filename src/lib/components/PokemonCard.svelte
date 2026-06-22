@@ -1,26 +1,34 @@
 <script>
 	import { TYPE_COLORS } from '$lib/constants/types';
 
-	let {
-		name = 'Meowstic',
-		image,
-		types = ['psychic']
-	} = $props();
+  let {
+    id,
+    name = 'Meowstic',
+    image,
+    types = ['psychic'],
+    onRemove
+  } = $props();
 
-	const primaryType = types[0];
+	let primaryType = $derived(types?.[0] ?? 'normal');
+  let secondaryType = $derived(types?.[1] ?? primaryType);
 </script>
 
 <div
 	class="pokemon-card"
   style={`
-    border: 1px solid ${TYPE_COLORS[primaryType]};
+    border: 2px solid ${TYPE_COLORS[secondaryType]}30;
     background-color: ${TYPE_COLORS[primaryType]}25;
   `}
 >
+  <button
+    class="remove-button"
+    onclick={() => onRemove(id)}
+  >
+    ✕
+  </button>
+
 	<img src={image} alt={name} />
-
 	<h3>{name}</h3>
-
 	<div class="types">
 		{#each types as type}
 			<span
@@ -34,6 +42,7 @@
 </div>
 
 <style>
+
 	.pokemon-card {
 		background: white;
 		border-radius: 16px;
@@ -43,11 +52,31 @@
 		align-items: center;
 		transition: all 0.2s ease;
     border: 1px solid #ddd;
+    position: relative;
 	}
 
 	.pokemon-card:hover {
 		transform: translateY(-2px);
 	}
+
+  .remove-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .pokemon-card:hover .remove-button {
+    opacity: 1;
+    pointer-events: auto;
+  }
 
 	img {
 		width: 150px;
@@ -58,6 +87,7 @@
 	h3 {
 		margin: 0.5rem 0;
 		font-size: 1rem;
+		font-weight: bold;
 	}
 
 	.types {
@@ -67,9 +97,10 @@
 
 	.type {
 		padding: 0.25rem 0.75rem;
-		border-radius: 999px;
+		border-radius: 8px;
 		background: #f95587;
 		color: white;
 		font-size: 0.75rem;
+		text-transform: capitalize
 	}
 </style>

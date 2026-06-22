@@ -1,1 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 @import 'tailwindcss';
+
+:root {
+	--pokemon-blue: #455bd6;
+	--pokemon-text: #1f2937;
+	--pokemon-muted: #6b7280;
+	--pokemon-border: #e5e7eb;
+}
+
+body {
+	font-family: 'Inter', sans-serif;
+	margin: 0;
+  color: #1e1e1e;
+}
+
+h1,
+h2 {
+	font-family: 'Press Start 2P', sans-serif;
+}
+
+h2 {
+  color: var(--pokemon-blue);
+	text-transform: uppercase;
+	letter-spacing: 2px;
+	font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+hr {
+  color: rgb(201, 201, 201) !important;
+}

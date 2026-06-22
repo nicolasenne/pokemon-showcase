@@ -20,3 +20,13 @@ export async function getPokemon(name) {
 		)
 	};
 }
+
+export async function getAllPokemon() {
+	const response = await fetch(
+		'https://pokeapi.co/api/v2/pokemon?limit=1302'
+	);
+
+	const data = await response.json();
+
+	return data.results;
+}
