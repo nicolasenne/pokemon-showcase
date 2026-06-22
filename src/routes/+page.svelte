@@ -1,5 +1,13 @@
 <script>
-	const team = Array(6).fill(null);
+	import PokemonCard from '$lib/components/PokemonCard.svelte';
+
+	let team = [
+		{
+			name: 'Espeon',
+			image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/196.png',
+			types: ['psychic']
+		}
+	];
 </script>
 
 <svelte:head>
@@ -11,29 +19,27 @@
 
 	<h2>My Team</h2>
 
-  <div class="team-grid">
-    <div class="pokemon-card">
-      <img
-        src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/678.png"
-        alt="Meowstic"
-      />
-      <h3>Meowstic</h3>
-    </div>
-
-    {#each Array(5) as _}
-      <button class="team-slot">+</button>
-    {/each}
-  </div>
-
-	<button class="share-button">
-		Share Team
-	</button>
+<div class="team-grid">
+	{#each team as pokemon}
+		<PokemonCard
+			name={pokemon.name}
+			image={pokemon.image}
+			types={pokemon.types}
+		/>
+	{/each}
+</div>
 
 	<input
 		type="text"
 		placeholder="Search Pokémon"
 		class="search"
 	/>
+
+<button onclick={() => addPokemon('espeon')}>
+
+	Load Espeon
+
+</button>
 </div>
 
 <style>
