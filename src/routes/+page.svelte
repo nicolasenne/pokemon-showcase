@@ -12,14 +12,13 @@
   );
   let filteredPokemon = $derived(
     search.length === 0
-      ? allPokemon.slice(0, 151)
+      ? allPokemon
       : allPokemon
           .filter((pokemon) =>
             pokemon.name.includes(
               search.toLowerCase()
             )
           )
-          .slice(0, 151)
   );
 
   async function addPokemonByName(name) {
@@ -44,6 +43,12 @@
     const id = url.split('/').filter(Boolean).pop();
     return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
   }
+
+  // function getArtworkUrl(url) {
+  //   const id = url.split('/').filter(Boolean).pop();
+
+  //   return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+  // }
 
   function removePokemon(id) {
     team = team.filter(
@@ -81,7 +86,43 @@
   
       {#each Array(emptySlots) as _, i (i)}
         <div class="placeholder-card">
-          +
+          <div class="placeholder-ball">
+            <svg viewBox="0 0 100 100">
+              <!-- corpo -->
+              <circle
+                cx="50"
+                cy="50"
+                r="40"
+                fill="currentColor"
+              />
+              <!-- faixa -->
+              <rect
+                x="10"
+                y="46"
+                width="80"
+                height="4"
+                fill="white"
+              />
+              <!-- anel -->
+              <circle
+                cx="50"
+                cy="50"
+                r="14"
+                fill="white"
+              />
+              <!-- botão -->
+              <circle
+                cx="50"
+                cy="50"
+                r="12"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+
+          <h3>Empty</h3>
+
+          <p>Select a Pokémon</p>
         </div>
       {/each}
     </div>
@@ -91,9 +132,6 @@
   <!-- Pokédex -->
    <div class="pokedex-section">
     <h2>POKÉDEX</h2>
-    <span>
-      Showing {filteredPokemon.length} Pokémon
-    </span>
     <div class="search">
       <svg
         class="search-icon"
@@ -135,6 +173,10 @@
             src={getSpriteUrl(pokemon.url)}
             alt="{pokemon.name}"
           />
+          <!-- <img
+            src={getArtworkUrl(pokemon.url)}
+            alt={pokemon.name}
+          /> -->
   
         </button>
       {/each}
@@ -172,16 +214,38 @@
 	}
 
   .placeholder-card {
-    border: 2px dashed #d6dae1;
+    border: 2px dashed #e5e7eb;
     border-radius: 20px;
     min-height: 250px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 4rem;
-    font-weight: bold;
-    color: #c0c6d1;
     background: white;
+  }
+
+  .placeholder-ball {
+    width: 50px;
+    height: 50px;
+    opacity: 0.2;
+  }
+
+  .placeholder-ball svg {
+    stroke: #fff;
+    stroke-width: 5;
+    fill: none;
+  }
+
+  .placeholder-card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #6b7280;
+  }
+
+  .placeholder-card p {
+    font-size: 0.8rem;
+    color: #9ca3af;
   }
 
   .search {
@@ -194,7 +258,7 @@
 
   .searchbar {
     width: 100%;
-    padding: 1.25rem 1.5rem;
+    padding: 1rem 1rem 1rem 3rem;
     border: 1px solid #e5e7eb;
     border-radius: 16px;
     background: white;
@@ -221,7 +285,7 @@
   .pokedex-grid {
     display: grid;
     grid-template-columns:
-      repeat(auto-fill, minmax(120px, 1fr));
+      repeat(auto-fill, minmax(100px, 1fr));
     gap: 1rem;
   }
 
@@ -230,7 +294,7 @@
     background: white;
     border: 1px solid #e5e7eb;
     border-radius: 16px;
-    padding: 1rem;
+    padding: .8rem;
     cursor: pointer;
     display: flex;
     flex-direction: column;

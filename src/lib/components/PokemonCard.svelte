@@ -16,7 +16,7 @@
 <div
 	class="pokemon-card"
   style={`
-    border: 2px solid ${TYPE_COLORS[secondaryType]}30;
+    border: 2px solid ${TYPE_COLORS[secondaryType]}75;
     background-color: ${TYPE_COLORS[primaryType]}25;
   `}
 >
@@ -30,7 +30,7 @@
 	<img src={image} alt={name} />
 	<h3>{name}</h3>
 	<div class="types">
-		{#each types as type}
+		{#each types as type, i (i)}
 			<span
 				class="type"
 				style={`background-color: ${TYPE_COLORS[type]}`}
@@ -53,6 +53,7 @@
 		transition: all 0.2s ease;
     border: 1px solid #ddd;
     position: relative;
+		box-shadow: 0px 9px 10px -3px rgba(0, 0, 0, 0.1);
 	}
 
 	.pokemon-card:hover {
@@ -92,7 +93,7 @@
 
 	.types {
 		display: flex;
-		gap: 0.5rem;
+		gap: .2rem;
 	}
 
 	.type {
