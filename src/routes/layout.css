@@ -11,8 +11,8 @@
 body {
 	font-family: 'Inter', sans-serif;
 	margin: 0;
-  color: #474747;
-  background-color: #f8fafc;
+	color: #474747;
+	background-color: #f8fafc;
 }
 
 h1,
@@ -21,13 +21,13 @@ h2 {
 }
 
 h2 {
-  color: var(--pokemon-blue);
+	color: var(--pokemon-blue);
 	text-transform: uppercase;
 	letter-spacing: 2px;
 	font-size: 1rem;
-  margin-bottom: 1rem;
+	margin-bottom: 1rem;
 }
 
 hr {
-  border-color: #dadce1;
+	border-color: #dadce1;
 }

@@ -1,30 +1,21 @@
 <script>
 	import { getSpriteUrl } from '$lib/api/pokemon';
 
-	let {
-		pokemon,
-		selected = false,
-		onSelect
-	} = $props();
+	let { pokemon, selected = false, onSelect } = $props();
 </script>
 
 <button
 	type="button"
 	aria-label={pokemon.name}
 	class="dex-card"
-	class:selected={selected}
+	class:selected
 	onclick={() => onSelect(pokemon.name)}
 >
-	<img
-		src={getSpriteUrl(pokemon.url)}
-		alt={pokemon.name}
-	/>
+	<img src={getSpriteUrl(pokemon.url)} alt={pokemon.name} />
 	<p>{pokemon.name}</p>
 
 	{#if selected}
-		<div class="selected-badge">
-			✓
-		</div>
+		<div class="selected-badge">✓</div>
 	{/if}
 </button>
 
@@ -34,7 +25,7 @@
 		background: white;
 		border: 1px solid #e5e7eb;
 		border-radius: 16px;
-		padding: .8rem;
+		padding: 0.8rem;
 		cursor: pointer;
 		display: flex;
 		flex-direction: column;
@@ -52,9 +43,9 @@
 	}
 
 	.dex-card p {
-		font-size: .75rem;
+		font-size: 0.75rem;
 		text-align: center;
-		color: #6C7280;
+		color: #6c7280;
 		text-transform: capitalize;
 		font-weight: 600;
 	}

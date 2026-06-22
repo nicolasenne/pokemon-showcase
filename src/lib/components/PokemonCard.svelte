@@ -1,40 +1,26 @@
 <script>
 	import { TYPE_COLORS } from '$lib/constants/types';
 
-  let {
-    id,
-    name = 'Meowstic',
-    image,
-    types = ['psychic'],
-    onRemove
-  } = $props();
+	let { id, name = 'Meowstic', image, types = ['psychic'], onRemove } = $props();
 
 	let primaryType = $derived(types?.[0] ?? 'normal');
-  let secondaryType = $derived(types?.[1] ?? primaryType);
+	let secondaryType = $derived(types?.[1] ?? primaryType);
 </script>
 
 <div
 	class="pokemon-card"
-  style={`
+	style={`
     border: 2px solid ${TYPE_COLORS[secondaryType]}75;
     background-color: ${TYPE_COLORS[primaryType]}25;
   `}
 >
-  <button
-    class="remove-button"
-    onclick={() => onRemove(id)}
-  >
-    ✕
-  </button>
+	<button class="remove-button" onclick={() => onRemove(id)}> ✕ </button>
 
 	<img src={image} alt={name} />
 	<h3>{name}</h3>
 	<div class="types">
 		{#each types as type, i (i)}
-			<span
-				class="type"
-				style={`background-color: ${TYPE_COLORS[type]}`}
-			>
+			<span class="type" style={`background-color: ${TYPE_COLORS[type]}`}>
 				{type}
 			</span>
 		{/each}
@@ -42,7 +28,6 @@
 </div>
 
 <style>
-
 	.pokemon-card {
 		background: white;
 		border-radius: 16px;
@@ -51,8 +36,8 @@
 		flex-direction: column;
 		align-items: center;
 		transition: all 0.2s ease;
-    border: 1px solid #ddd;
-    position: relative;
+		border: 1px solid #ddd;
+		position: relative;
 		box-shadow: 0px 9px 10px -3px rgba(0, 0, 0, 0.1);
 	}
 
@@ -60,24 +45,24 @@
 		transform: translateY(-2px);
 	}
 
-  .remove-button {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 28px;
-    height: 28px;
-    border: none;
-    border-radius: 999px;
-    cursor: pointer;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.15s ease;
-  }
+	.remove-button {
+		position: absolute;
+		top: 10px;
+		right: 10px;
+		width: 28px;
+		height: 28px;
+		border: none;
+		border-radius: 999px;
+		cursor: pointer;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.15s ease;
+	}
 
-  .pokemon-card:hover .remove-button {
-    opacity: 1;
-    pointer-events: auto;
-  }
+	.pokemon-card:hover .remove-button {
+		opacity: 1;
+		pointer-events: auto;
+	}
 
 	img {
 		width: 150px;
@@ -93,7 +78,7 @@
 
 	.types {
 		display: flex;
-		gap: .2rem;
+		gap: 0.2rem;
 	}
 
 	.type {

@@ -4,21 +4,14 @@ const SPRITE_URL = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/spr
 const POKEMON_LIMIT = 1302;
 
 function formatPokemonName(name) {
-	return (
-		name.charAt(0).toUpperCase() +
-		name.slice(1)
-	);
+	return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
 export async function getPokemon(name) {
-	const response = await fetch(
-		`${API_URL}/pokemon/${name.toLowerCase()}`
-	);
+	const response = await fetch(`${API_URL}/pokemon/${name.toLowerCase()}`);
 
 	if (!response.ok) {
-		throw new Error(
-			`Pokémon "${name}" not found`
-		);
+		throw new Error(`Pokémon "${name}" not found`);
 	}
 
 	const data = await response.json();
@@ -26,19 +19,13 @@ export async function getPokemon(name) {
 	return {
 		id: data.id,
 		name: formatPokemonName(data.name),
-		image:
-			data.sprites.other['official-artwork']
-				.front_default,
-		types: data.types.map(
-			(type) => type.type.name
-		)
+		image: data.sprites.other['official-artwork'].front_default,
+		types: data.types.map((type) => type.type.name)
 	};
 }
 
 export async function getAllPokemon() {
-	const response = await fetch(
-		`${API_URL}/pokemon?limit=${POKEMON_LIMIT}`
-	);
+	const response = await fetch(`${API_URL}/pokemon?limit=${POKEMON_LIMIT}`);
 
 	const data = await response.json();
 
@@ -46,9 +33,7 @@ export async function getAllPokemon() {
 }
 
 export function getPokemonId(url) {
-	return Number(
-		url.split('/').filter(Boolean).pop()
-	);
+	return Number(url.split('/').filter(Boolean).pop());
 }
 
 export function getSpriteUrl(url) {
@@ -56,13 +41,9 @@ export function getSpriteUrl(url) {
 }
 
 export async function getPokemonByType(type) {
-	const response = await fetch(
-		`${API_URL}/type/${type}`
-	);
+	const response = await fetch(`${API_URL}/type/${type}`);
 
 	const data = await response.json();
 
-	return data.pokemon.map(
-		(entry) => entry.pokemon
-	);
+	return data.pokemon.map((entry) => entry.pokemon);
 }
