@@ -1,13 +1,14 @@
 <script>
+	import { getPokemon } from '$lib/api/pokemon';
 	import PokemonCard from '$lib/components/PokemonCard.svelte';
 
-	let team = [
-		{
-			name: 'Espeon',
-			image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/196.png',
-			types: ['psychic']
-		}
-	];
+	let team = $state([]);
+
+	async function addPokemon() {
+		const pokemon = await getPokemon('espeon');
+
+		team = [...team, pokemon];
+	}
 </script>
 
 <svelte:head>
@@ -19,15 +20,17 @@
 
 	<h2>My Team</h2>
 
-<div class="team-grid">
-	{#each team as pokemon}
-		<PokemonCard
-			name={pokemon.name}
-			image={pokemon.image}
-			types={pokemon.types}
-		/>
-	{/each}
-</div>
+	<p>Pokémon no time: {team.length}</p>
+
+	<div class="team-grid">
+		{#each team as pokemon}
+			<PokemonCard
+				name={pokemon.name}
+				image={pokemon.image}
+				types={pokemon.types}
+			/>
+		{/each}
+	</div>
 
 	<input
 		type="text"
@@ -35,11 +38,9 @@
 		class="search"
 	/>
 
-<button onclick={() => addPokemon('espeon')}>
-
-	Load Espeon
-
-</button>
+	<button onclick={addPokemon}>
+		Load Espeon
+	</button>
 </div>
 
 <style>
@@ -62,40 +63,20 @@
 		display: grid;
 		grid-template-columns: repeat(6, 1fr);
 		gap: 1rem;
-		margin-bottom: 1.5rem;
-	}
-
-	.team-slot {
-		height: 140px;
-		border-radius: 16px;
-		border: 2px solid #d1d5db;
-		background: white;
-		font-size: 2rem;
-		cursor: pointer;
-	}
-
-  .pokemon-card {
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    padding: 1rem;
-    place-items: center;
-  }
-
-  .pokemon-card img {
-    width: 200px;
-    height: auto;
-  }
-
-	.share-button {
 		margin-bottom: 2rem;
 	}
 
 	.search {
 		width: 100%;
 		padding: 1rem;
-		border-radius: 12px;
 		border: 1px solid #d1d5db;
+		border-radius: 12px;
+		margin-bottom: 1rem;
+	}
+
+	button {
+		padding: 0.75rem 1rem;
+		cursor: pointer;
 	}
 
 	@media (max-width: 900px) {
