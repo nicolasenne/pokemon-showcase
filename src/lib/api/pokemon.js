@@ -54,3 +54,15 @@ export function getPokemonId(url) {
 export function getSpriteUrl(url) {
 	return `${SPRITE_URL}/${getPokemonId(url)}.png`;
 }
+
+export async function getPokemonByType(type) {
+	const response = await fetch(
+		`${API_URL}/type/${type}`
+	);
+
+	const data = await response.json();
+
+	return data.pokemon.map(
+		(entry) => entry.pokemon
+	);
+}

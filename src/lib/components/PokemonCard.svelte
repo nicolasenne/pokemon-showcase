@@ -102,6 +102,6 @@
 		background: #f95587;
 		color: white;
 		font-size: 0.75rem;
-		text-transform: capitalize
+		text-transform: capitalize;
 	}
 </style>

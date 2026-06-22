@@ -12,6 +12,7 @@ body {
 	font-family: 'Inter', sans-serif;
 	margin: 0;
   color: #474747;
+  background-color: #f8fafc;
 }
 
 h1,
@@ -28,5 +29,5 @@ h2 {
 }
 
 hr {
-  color: rgb(201, 201, 201) !important;
+  border-color: #dadce1;
 }

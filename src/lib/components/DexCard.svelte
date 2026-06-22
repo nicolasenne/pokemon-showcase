@@ -19,6 +19,13 @@
 		src={getSpriteUrl(pokemon.url)}
 		alt={pokemon.name}
 	/>
+	<p>{pokemon.name}</p>
+
+	{#if selected}
+		<div class="selected-badge">
+			✓
+		</div>
+	{/if}
 </button>
 
 <style>
@@ -41,6 +48,30 @@
 	}
 
 	.dex-card.selected {
-		opacity: 0.4;
+		border: 2px solid #22c5a2;
+	}
+
+	.dex-card p {
+		font-size: .75rem;
+		text-align: center;
+		color: #6C7280;
+		text-transform: capitalize;
+		font-weight: 600;
+	}
+
+	.selected-badge {
+		position: absolute;
+		top: 8px;
+		right: 8px;
+		width: 22px;
+		height: 22px;
+		border-radius: 999px;
+		background: #22c5a2;
+		color: #fff;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 12px;
+		font-weight: bold;
 	}
 </style>

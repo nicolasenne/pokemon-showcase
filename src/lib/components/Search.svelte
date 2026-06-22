@@ -27,15 +27,15 @@
 		display: flex;
 		align-items: center;
 		gap: 20px;
-		margin-bottom: 2rem;
 		position: relative;
+		flex-grow: 1;
 	}
 
 	.searchbar {
 		width: 100%;
 		padding: 1rem 1rem 1rem 3rem;
 		border: 1px solid #e5e7eb;
-		border-radius: 12px;
+		border-radius: 8px;
 		background: white;
 		font-size: 1rem;
 	}
@@ -45,8 +45,8 @@
 		left: 16px;
 		top: 50%;
 		transform: translateY(-50%);
-		width: 18px;
-		height: 18px;
-		color: #9ca3af;
+		width: 20px;
+		height: 20px;
+		color: #828892;
 	}
 </style>
