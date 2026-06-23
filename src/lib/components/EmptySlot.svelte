@@ -45,8 +45,8 @@
 		width: 50px;
 		height: 50px;
 		color: #d4d4d4;
-  	--ball-center: #fff;
-  	opacity: .7;
+		--ball-center: #fff;
+		opacity: 0.7;
 	}
 	.placeholder-ball svg {
 		stroke: #fff;
