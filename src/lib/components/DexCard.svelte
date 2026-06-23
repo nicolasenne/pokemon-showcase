@@ -1,7 +1,7 @@
 <script>
 	import { getSpriteUrl } from '$lib/api/pokemon';
 
-	let { pokemon, selected = false, onSelect } = $props();
+	let { pokemon, selected, onSelect } = $props();
 </script>
 
 <button
@@ -20,6 +20,10 @@
 </button>
 
 <style>
+	:global(.dark) .dex-card {
+		background: #1f2937;
+		border-color: #374151;
+	}
 	.dex-card {
 		position: relative;
 		background: white;
@@ -32,16 +36,13 @@
 		align-items: center;
 		transition: all 0.15s ease;
 	}
-
 	.dex-card:hover {
 		transform: translateY(-3px);
 		border-color: #cbd5e1;
 	}
-
 	.dex-card.selected {
 		border: 2px solid #22c5a2;
 	}
-
 	.dex-card p {
 		font-size: 0.75rem;
 		text-align: center;
@@ -49,7 +50,6 @@
 		text-transform: capitalize;
 		font-weight: 600;
 	}
-
 	.selected-badge {
 		position: absolute;
 		top: 8px;

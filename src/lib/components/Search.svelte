@@ -12,6 +12,17 @@
 </div>
 
 <style>
+	:global(.dark) .searchbar {
+		background: #1f2937;
+		border-color: #374151;
+		color: #f9fafb;
+	}
+	:global(.dark) .searchbar::placeholder {
+		color: #9ca3af;
+	}
+	:global(.dark) .search-icon {
+		color: #9ca3af;
+	}
 	.search {
 		display: flex;
 		align-items: center;
@@ -19,7 +30,6 @@
 		position: relative;
 		flex-grow: 1;
 	}
-
 	.searchbar {
 		width: 100%;
 		padding: 1rem 1rem 1rem 3rem;
@@ -28,7 +38,6 @@
 		background: white;
 		font-size: 1rem;
 	}
-
 	.search-icon {
 		position: absolute;
 		left: 16px;

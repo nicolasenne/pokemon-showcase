@@ -31,3 +31,7 @@ h2 {
 hr {
 	border-color: #dadce1;
 }
+
+.container.dark hr {
+  border-color: #374151;
+}

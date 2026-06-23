@@ -28,8 +28,12 @@
 </div>
 
 <style>
+	:global(.dark) .pokemon-card {
+		background: #1f2937;
+		border-color: #374151;
+	}
 	.pokemon-card {
-		background: white;
+		background: #fff;
 		border-radius: 16px;
 		padding: 1rem;
 		display: flex;
@@ -40,11 +44,9 @@
 		position: relative;
 		box-shadow: 0px 9px 10px -3px rgba(0, 0, 0, 0.1);
 	}
-
 	.pokemon-card:hover {
 		transform: translateY(-2px);
 	}
-
 	.remove-button {
 		position: absolute;
 		top: 10px;
@@ -58,29 +60,24 @@
 		pointer-events: none;
 		transition: opacity 0.15s ease;
 	}
-
 	.pokemon-card:hover .remove-button {
 		opacity: 1;
 		pointer-events: auto;
 	}
-
 	img {
 		width: 150px;
 		height: 150px;
 		object-fit: contain;
 	}
-
 	h3 {
 		margin: 0.5rem 0;
 		font-size: 1rem;
 		font-weight: bold;
 	}
-
 	.types {
 		display: flex;
 		gap: 0.2rem;
 	}
-
 	.type {
 		padding: 0.25rem 0.75rem;
 		border-radius: 8px;
