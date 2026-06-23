@@ -1,7 +1,7 @@
 const API_URL = 'https://pokeapi.co/api/v2';
 const SPRITE_URL = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
 
-const POKEMON_LIMIT = 1302;
+const POKEMON_LIMIT = 2000;
 
 function formatPokemonName(name) {
 	return name.charAt(0).toUpperCase() + name.slice(1);
