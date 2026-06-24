@@ -85,5 +85,6 @@
 		color: white;
 		font-size: 0.75rem;
 		text-transform: capitalize;
+		font-weight: 600;
 	}
 </style>

@@ -9,10 +9,10 @@
 	aria-label={pokemon.name}
 	class="dex-card"
 	class:selected
-	onclick={() => onSelect(pokemon.name)}
+	onclick={() => onSelect(pokemon)}
 >
 	<img src={getSpriteUrl(pokemon.url)} alt={pokemon.name} />
-	<p>{pokemon.name}</p>
+	<p>{pokemon.displayName ?? pokemon.name}</p>
 
 	{#if selected}
 		<div class="selected-badge">✓</div>

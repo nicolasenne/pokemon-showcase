@@ -3,9 +3,9 @@
 
 	// API
 	import {
-		getPokemon,
+		getPokemonByUrl,
 		getAllPokemon,
-		getPokemonByType
+		getPokemonByType,
 	} from '$lib/api/pokemon';
 
 	// Constants
@@ -44,6 +44,10 @@
 
 	onMount(async () => {
 		allPokemon = await getAllPokemon();
+
+		console.log(
+			allPokemon.find((p) => p.name === 'meowstic-mega')
+		);
 		team = loadTeam();
 		isDarkMode = loadTheme();
 
@@ -83,9 +87,12 @@
 
 		allPokemon = await getAllPokemon();
 	}
+	
 
-	async function addPokemonByName(name) {
-		const pokemon = await getPokemon(name);
+	async function addPokemon(pokemonEntry) {
+		const pokemon = await getPokemonByUrl(
+			pokemonEntry.url
+		);
 
 		if (team.some((p) => p.id === pokemon.id)) {
 			return;
@@ -102,10 +109,12 @@
 	function removePokemon(id) {
 		team = team.filter((pokemon) => pokemon.id !== id);
 	}
-
-	async function togglePokemon(name) {
+	
+	async function togglePokemon(pokemon) {
 		const existingPokemon = team.find(
-			(pokemon) => pokemon.name.toLowerCase() === name.toLowerCase()
+			(p) =>
+				p.name.toLowerCase() ===
+				pokemon.name.toLowerCase()
 		);
 
 		if (existingPokemon) {
@@ -113,7 +122,7 @@
 			return;
 		}
 
-		await addPokemonByName(name);
+		await addPokemon(pokemon);
 	}
 
 	function toggleDarkMode() {
