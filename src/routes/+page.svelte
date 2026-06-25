@@ -1,11 +1,25 @@
 <script>
+	const REGION_TO_GENERATION = {
+		kanto: 'generation-i',
+		johto: 'generation-ii',
+		hoenn: 'generation-iii',
+		sinnoh: 'generation-iv',
+		unova: 'generation-v',
+		kalos: 'generation-vi',
+		alola: 'generation-vii',
+		galar: 'generation-viii',
+		paldea: 'generation-ix'
+	};
+
 	import { onMount } from 'svelte';
 
 	// API
 	import {
 		getPokemonByUrl,
+		getPokemonId,
 		getAllPokemon,
 		getPokemonByType,
+		getGenerationSpecies
 	} from '$lib/api/pokemon';
 
 	// Constants
@@ -14,9 +28,10 @@
 		POKEMON_TYPES,
 		REGIONS
 	} from '$lib/constants/pokemon';
+	import { FORM_OPTIONS, matchesForm } from '$lib/constants/forms';
 
 	// Utils
-	import { matchesRegion } from '$lib/utils/pokemonFilters';
+	import { matchesRegion } from '$lib/utils/pokemonFilters.js';
 	import {
 		saveTeam,
 		loadTeam,
@@ -38,16 +53,30 @@
 	let allPokemon = $state([]);
 	let selectedType = $state('all');
 	let selectedRegion = $state('all');
-	let hasActiveFilters = $derived(selectedType !== 'all' || selectedRegion !== 'all');
+	let hasActiveFilters = $derived(
+		selectedType !== 'all' ||
+		selectedRegion !== 'all' ||
+		selectedForm !== 'all'
+	);
+	let generationSpecies = $state({});
 	let isDarkMode = $state(false);
 	let loaded = $state(false);
+	let selectedForm = $state('all');
 
 	onMount(async () => {
 		allPokemon = await getAllPokemon();
 
-		console.log(
-			allPokemon.find((p) => p.name === 'meowstic-mega')
+		const entries = await Promise.all(
+			Object.entries(REGION_TO_GENERATION).map(
+				async ([region, generation]) => [
+					region,
+					await getGenerationSpecies(generation)
+				]
+			)
 		);
+
+		generationSpecies = Object.fromEntries(entries);
+
 		team = loadTeam();
 		isDarkMode = loadTheme();
 
@@ -60,9 +89,19 @@
 
 	let filteredPokemon = $derived(
 		allPokemon.filter((pokemon) => {
-			const matchesSearch = !normalizedSearch || pokemon.name.includes(normalizedSearch);
+			const matchesSearch =
+				!normalizedSearch ||
+				pokemon.name.includes(normalizedSearch);
 
-			return matchesSearch && matchesRegion(pokemon, selectedRegion);
+			return (
+				matchesSearch &&
+				matchesRegion(
+					pokemon,
+					selectedRegion,
+					generationSpecies
+				) &&
+				matchesForm(pokemon, selectedForm)
+			);
 		})
 	);
 
@@ -82,13 +121,17 @@
 	}
 
 	async function clearFilters() {
-		selectedType = 'all';
 		selectedRegion = 'all';
+		selectedForm = 'all';
 
+		if (selectedType === 'all') {
+			return;
+		}
+
+		selectedType = 'all';
 		allPokemon = await getAllPokemon();
 	}
 	
-
 	async function addPokemon(pokemonEntry) {
 		const pokemon = await getPokemonByUrl(
 			pokemonEntry.url
@@ -214,6 +257,26 @@
 					</div>
 				</div>
 
+				<!-- Forms -->
+				<div class="select-wrapper">
+					<select bind:value={selectedForm}>
+						{#each FORM_OPTIONS as form}
+							<option value={form.value}>
+								{form.label}
+							</option>
+						{/each}
+					</select>
+
+					<span class="arrow">
+						<svg width="24" height="24" viewBox="0 0 24 24">
+							<path
+								d="M4.293 8.293a1 1 0 0 1 1.414 0L12 14.586l6.293-6.293a1 1 0 1 1 1.414 1.414l-7 7a1 1 0 0 1-1.414 0l-7-7a1 1 0 0 1 0-1.414Z"
+								fill="#6b7280"
+							/>
+						</svg>
+					</span>
+				</div>
+				
 				<!-- Clear Filters -->
 				{#if hasActiveFilters}
 					<button class="clear-filters" onclick={clearFilters}> Clear Filters </button>
@@ -223,7 +286,7 @@
 
 		<div class="pokedex-grid">
 			{#each filteredPokemon as pokemon (pokemon.name)}
-				{@const inTeam = team.some((p) => p.name.toLowerCase() === pokemon.name.toLowerCase())}
+				{@const inTeam = team.some((p) => p.id === getPokemonId(pokemon.url))}
 				<DexCard {pokemon} selected={inTeam} onSelect={togglePokemon} />
 			{/each}
 		</div>
