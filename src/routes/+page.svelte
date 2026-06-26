@@ -1,37 +1,15 @@
 <script>
-	const REGION_TO_GENERATION = {
-		kanto: 'generation-i',
-		johto: 'generation-ii',
-		hoenn: 'generation-iii',
-		sinnoh: 'generation-iv',
-		unova: 'generation-v',
-		kalos: 'generation-vi',
-		alola: 'generation-vii',
-		galar: 'generation-viii',
-		paldea: 'generation-ix'
-	};
-
 	import { onMount } from 'svelte';
-
-	// API
-	import {
-		getPokemonByUrl,
-		getPokemonId,
-		getAllPokemon,
-		getPokemonByType,
-		getGenerationSpecies
-	} from '$lib/api/pokemon';
+	import pokemonData from '$lib/data/pokemon.json';
 
 	// Constants
-	import {
-		MAX_TEAM_SIZE,
-		POKEMON_TYPES,
-		REGIONS
-	} from '$lib/constants/pokemon';
-	import { FORM_OPTIONS, matchesForm } from '$lib/constants/forms';
+	import { MAX_TEAM_SIZE } from '$lib/constants/team';
+	import { REGIONS } from '$lib/constants/regions';
+	import { POKEMON_TYPES } from '$lib/constants/types';
+	import { FORM_OPTIONS, matchesForm } from '$lib/filters/forms';
 
 	// Utils
-	import { matchesRegion } from '$lib/utils/pokemonFilters.js';
+	import { matchesRegion } from '$lib/filters/regions.js';
 	import {
 		saveTeam,
 		loadTeam,
@@ -58,25 +36,12 @@
 		selectedRegion !== 'all' ||
 		selectedForm !== 'all'
 	);
-	let generationSpecies = $state({});
 	let isDarkMode = $state(false);
 	let loaded = $state(false);
 	let selectedForm = $state('all');
 
 	onMount(async () => {
-		allPokemon = await getAllPokemon();
-
-		const entries = await Promise.all(
-			Object.entries(REGION_TO_GENERATION).map(
-				async ([region, generation]) => [
-					region,
-					await getGenerationSpecies(generation)
-				]
-			)
-		);
-
-		generationSpecies = Object.fromEntries(entries);
-
+		allPokemon = pokemonData;
 		team = loadTeam();
 		isDarkMode = loadTheme();
 
@@ -84,22 +49,22 @@
 	});
 
 	let emptySlots = $derived(Math.max(0, MAX_TEAM_SIZE - team.length));
-
 	let normalizedSearch = $derived(search.trim().toLowerCase());
-
 	let filteredPokemon = $derived(
 		allPokemon.filter((pokemon) => {
 			const matchesSearch =
 				!normalizedSearch ||
-				pokemon.name.includes(normalizedSearch);
+				pokemon.displayName.toLowerCase().includes(normalizedSearch) ||
+				pokemon.slug.includes(normalizedSearch);
+
+			const matchesType =
+				selectedType === 'all' ||
+				pokemon.types.includes(selectedType);
 
 			return (
 				matchesSearch &&
-				matchesRegion(
-					pokemon,
-					selectedRegion,
-					generationSpecies
-				) &&
+				matchesType &&
+				matchesRegion(pokemon, selectedRegion) &&
 				matchesForm(pokemon, selectedForm)
 			);
 		})
@@ -111,32 +76,20 @@
 		saveTheme(isDarkMode);
 	});
 
-	async function filterByType(type) {
+	// Filter by Type
+	function filterByType(type) {
 		selectedType = type;
-		if (type === 'all') {
-			allPokemon = await getAllPokemon();
-			return;
-		}
-		allPokemon = await getPokemonByType(type);
 	}
 
-	async function clearFilters() {
+	// Clear Filters
+	function clearFilters() {
+		selectedType = 'all';
 		selectedRegion = 'all';
 		selectedForm = 'all';
-
-		if (selectedType === 'all') {
-			return;
-		}
-
-		selectedType = 'all';
-		allPokemon = await getAllPokemon();
 	}
 	
-	async function addPokemon(pokemonEntry) {
-		const pokemon = await getPokemonByUrl(
-			pokemonEntry.url
-		);
-
+	// Add Pokémon
+	function addPokemon(pokemon) {
 		if (team.some((p) => p.id === pokemon.id)) {
 			return;
 		}
@@ -149,15 +102,15 @@
 		search = '';
 	}
 
+	// Remove Pokémon
 	function removePokemon(id) {
 		team = team.filter((pokemon) => pokemon.id !== id);
 	}
 	
-	async function togglePokemon(pokemon) {
+	// Toggle Pokémon
+	function togglePokemon(pokemon) {
 		const existingPokemon = team.find(
-			(p) =>
-				p.name.toLowerCase() ===
-				pokemon.name.toLowerCase()
+			(p) => p.id === pokemon.id
 		);
 
 		if (existingPokemon) {
@@ -165,9 +118,10 @@
 			return;
 		}
 
-		await addPokemon(pokemon);
+		addPokemon(pokemon);
 	}
 
+	// Toggle Dark Mode
 	function toggleDarkMode() {
 		isDarkMode = !isDarkMode;
 	}
@@ -189,10 +143,7 @@
 		<div class="team-grid">
 			{#each team as pokemon (pokemon.id)}
 				<PokemonCard
-					id={pokemon.id}
-					name={pokemon.name}
-					image={pokemon.image}
-					types={pokemon.types}
+					{...pokemon}
 					onRemove={removePokemon}
 				/>
 			{/each}
@@ -211,7 +162,7 @@
 			<Search bind:value={search} />
 
 			<div class="type-filter">
-				<label for="type-select"> Filter by </label>
+				<!-- <label for="type-select"> Filter by </label> -->
 
 				<!-- Types -->
 				<div class="select-wrapper">
@@ -278,15 +229,20 @@
 				</div>
 				
 				<!-- Clear Filters -->
-				{#if hasActiveFilters}
-					<button class="clear-filters" onclick={clearFilters}> Clear Filters </button>
-				{/if}
+					<button
+						class="clear-filters"
+						class:active={hasActiveFilters}
+						onclick={clearFilters}
+						disabled={!hasActiveFilters}
+					>
+						Clear Filters
+					</button>
 			</div>
 		</div>
 
 		<div class="pokedex-grid">
-			{#each filteredPokemon as pokemon (pokemon.name)}
-				{@const inTeam = team.some((p) => p.id === getPokemonId(pokemon.url))}
+			{#each filteredPokemon as pokemon (pokemon.id)}
+				{@const inTeam = team.some((p) => p.id === pokemon.id)}
 				<DexCard {pokemon} selected={inTeam} onSelect={togglePokemon} />
 			{/each}
 		</div>
@@ -347,12 +303,6 @@
 		white-space: nowrap;
 	}
 
-	.type-filter label {
-		font-size: 0.9rem;
-		color: #6b7280;
-		font-weight: 500;
-	}
-
 	.type-filter select {
 		padding: 1rem;
 		border: 1px solid #e5e7eb;
@@ -387,6 +337,13 @@
 		cursor: pointer;
 		text-decoration: underline;
 		transition: 0.2s;
+		opacity: 0.1;
+		pointer-events: none;
+	}
+
+	.clear-filters.active {
+		opacity: 1;
+		pointer-events: auto;
 	}
 
 	.clear-filters:hover {
@@ -410,7 +367,16 @@
 		}
 		.type-filter {
 			width: 100%;
-			flex-wrap: wrap;
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+		}
+		.type-filter select {
+			min-width: 100%;
+		}
+		.clear-filters {
+			width: 100%;
+			text-align: center;
+			grid-column-start: 2;
 		}
 	}
 </style>

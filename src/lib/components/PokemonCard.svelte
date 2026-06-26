@@ -1,10 +1,16 @@
 <script>
 	import { TYPE_COLORS } from '$lib/constants/types';
 
-	let { id, name = 'Meowstic', image, types = ['psychic'], onRemove } = $props();
+	let {
+		id,
+		displayName,
+		imageUrl,
+		types = ['normal'],
+		onRemove
+	} = $props();
 
-	let primaryType = $derived(types?.[0] ?? 'normal');
-	let secondaryType = $derived(types?.[1] ?? primaryType);
+	let primaryType = $derived(types[0]);
+	let secondaryType = $derived(types[1] ?? primaryType);
 </script>
 
 <div
@@ -16,8 +22,8 @@
 >
 	<button class="remove-button" onclick={() => onRemove(id)}> ✕ </button>
 
-	<img src={image} alt={name} />
-	<h3>{name}</h3>
+	<img src={imageUrl} alt={displayName} />
+	<h3>{displayName}</h3>
 	<div class="types">
 		{#each types as type, i (i)}
 			<span class="type" style={`background-color: ${TYPE_COLORS[type]}`}>
@@ -73,6 +79,7 @@
 		margin: 0.5rem 0;
 		font-size: 1rem;
 		font-weight: bold;
+		text-align: center;
 	}
 	.types {
 		display: flex;
