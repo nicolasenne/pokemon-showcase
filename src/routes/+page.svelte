@@ -132,7 +132,7 @@
 	<title>Pokémon Team Showcase | Your Personal Pokémon Team Builder</title>
 </svelte:head>
 
-<div class="container" class:dark={isDarkMode}>
+<div class="app-container" class:dark={isDarkMode}>
 	<!-- Hero -->
 	<Hero {isDarkMode} {toggleDarkMode} />
 	<hr />
@@ -256,19 +256,19 @@
 
 <style>
 	/* Layout */
-	.container {
-		max-width: 1600px;
+	.app-container {
+		max-width: 100%;
 		margin: 0 auto;
 		padding: 2rem;
 		display: flex;
 		flex-direction: column;
 		gap: 2rem;
 	}
-	.container.dark {
+	.app-container.dark {
 		background: #111827;
 		color: #f9fafb;
 	}
-	.container.dark select {
+	.app-container.dark select {
 		background: #1f2937;
 		border-color: #374151;
 		color: #f9fafb;
@@ -358,7 +358,7 @@
 	}
 
 	@media (max-width: 600px) {
-		.container {
+		.app-container {
 			padding: 1rem;
 		}
 		.team-grid {
