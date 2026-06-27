@@ -12,7 +12,9 @@
     ],
     "generation": 1,
     "region": "kanto",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png"
@@ -107,7 +109,9 @@
     ],
     "generation": 1,
     "region": "kanto",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png"
@@ -190,27 +194,6 @@
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10035.png"
   },
   {
-    "id": 10196,
-    "slug": "charizard-gmax",
-    "baseId": 6,
-    "formId": 3,
-    "speciesName": "Charizard G-Max",
-    "displayName": "Charizard G-Max",
-    "types": [
-      "fire",
-      "flying"
-    ],
-    "generation": 1,
-    "region": "kanto",
-    "tags": [
-      "gigantamax",
-      "battle-only"
-    ],
-    "hasGigantamax": true,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10196.png",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10196.png"
-  },
-  {
     "id": 7,
     "slug": "squirtle",
     "baseId": 7,
@@ -222,7 +205,9 @@
     ],
     "generation": 1,
     "region": "kanto",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png"
@@ -806,23 +791,6 @@
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10085.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10085.png"
-  },
-  {
-    "id": 10094,
-    "slug": "pikachu-original-cap",
-    "baseId": 25,
-    "formId": 7,
-    "speciesName": "Pikachu Original Cap",
-    "displayName": "Pikachu Original Cap",
-    "types": [
-      "electric"
-    ],
-    "generation": 1,
-    "region": "kanto",
-    "tags": [],
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10094.png",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10094.png"
   },
   {
     "id": 10095,
@@ -3938,7 +3906,9 @@
     ],
     "generation": 1,
     "region": "kanto",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/138.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/138.png"
@@ -3974,7 +3944,9 @@
     ],
     "generation": 1,
     "region": "kanto",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/140.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/140.png"
@@ -4010,7 +3982,9 @@
     ],
     "generation": 1,
     "region": "kanto",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/142.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/142.png"
@@ -4029,6 +4003,7 @@
     "generation": 1,
     "region": "kanto",
     "tags": [
+      "fossil",
       "mega",
       "battle-only"
     ],
@@ -4362,7 +4337,9 @@
     ],
     "generation": 2,
     "region": "johto",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/152.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/152.png"
@@ -4434,7 +4411,9 @@
     ],
     "generation": 2,
     "region": "johto",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/155.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/155.png"
@@ -4505,7 +4484,9 @@
     ],
     "generation": 2,
     "region": "johto",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/158.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/158.png"
@@ -6447,7 +6428,9 @@
     ],
     "generation": 3,
     "region": "hoenn",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/252.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/252.png"
@@ -6519,7 +6502,9 @@
     ],
     "generation": 3,
     "region": "hoenn",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/255.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/255.png"
@@ -6593,7 +6578,9 @@
     ],
     "generation": 3,
     "region": "hoenn",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/258.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/258.png"
@@ -8370,7 +8357,9 @@
     ],
     "generation": 3,
     "region": "hoenn",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/345.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/345.png"
@@ -8406,7 +8395,9 @@
     ],
     "generation": 3,
     "region": "hoenn",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/347.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/347.png"
@@ -9479,7 +9470,9 @@
     ],
     "generation": 4,
     "region": "sinnoh",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/387.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/387.png"
@@ -9531,7 +9524,9 @@
     ],
     "generation": 4,
     "region": "sinnoh",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/390.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/390.png"
@@ -9584,7 +9579,9 @@
     ],
     "generation": 4,
     "region": "sinnoh",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/393.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/393.png"
@@ -9869,7 +9866,9 @@
     ],
     "generation": 4,
     "region": "sinnoh",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/408.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/408.png"
@@ -9904,7 +9903,9 @@
     ],
     "generation": 4,
     "region": "sinnoh",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/410.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/410.png"
@@ -11852,7 +11853,9 @@
     ],
     "generation": 5,
     "region": "unova",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/495.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/495.png"
@@ -11903,7 +11906,9 @@
     ],
     "generation": 5,
     "region": "unova",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/498.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/498.png"
@@ -11977,7 +11982,9 @@
     ],
     "generation": 5,
     "region": "unova",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/501.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/501.png"
@@ -13323,7 +13330,9 @@
     ],
     "generation": 5,
     "region": "unova",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/564.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/564.png"
@@ -13359,7 +13368,9 @@
     ],
     "generation": 5,
     "region": "unova",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/566.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/566.png"
@@ -15156,7 +15167,9 @@
     ],
     "generation": 6,
     "region": "kalos",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/650.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/650.png"
@@ -15229,7 +15242,9 @@
     ],
     "generation": 6,
     "region": "kalos",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/653.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/653.png"
@@ -15302,7 +15317,9 @@
     ],
     "generation": 6,
     "region": "kalos",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/656.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/656.png"
@@ -16236,7 +16253,9 @@
     ],
     "generation": 6,
     "region": "kalos",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/696.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/696.png"
@@ -16272,7 +16291,9 @@
     ],
     "generation": 6,
     "region": "kalos",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/698.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/698.png"
@@ -17042,7 +17063,9 @@
     ],
     "generation": 7,
     "region": "alola",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/722.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/722.png"
@@ -17115,7 +17138,9 @@
     ],
     "generation": 7,
     "region": "alola",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/725.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/725.png"
@@ -17167,7 +17192,9 @@
     ],
     "generation": 7,
     "region": "alola",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/728.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/728.png"
@@ -19235,7 +19262,7 @@
     ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10318.png",
-    "imageUrl": null
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10318.png"
   },
   {
     "id": 802,
@@ -19447,7 +19474,9 @@
     ],
     "generation": 8,
     "region": "galar",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/810.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/810.png"
@@ -19518,7 +19547,9 @@
     ],
     "generation": 8,
     "region": "galar",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/813.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/813.png"
@@ -19589,7 +19620,9 @@
     ],
     "generation": 8,
     "region": "galar",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/816.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/816.png"
@@ -21143,7 +21176,9 @@
     ],
     "generation": 8,
     "region": "galar",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/880.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/880.png"
@@ -21161,7 +21196,9 @@
     ],
     "generation": 8,
     "region": "galar",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/881.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/881.png"
@@ -21179,7 +21216,9 @@
     ],
     "generation": 8,
     "region": "galar",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/882.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/882.png"
@@ -21197,7 +21236,9 @@
     ],
     "generation": 8,
     "region": "galar",
-    "tags": [],
+    "tags": [
+      "fossil"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/883.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/883.png"
@@ -21888,7 +21929,9 @@
     ],
     "generation": 9,
     "region": "paldea",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/906.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/906.png"
@@ -21940,7 +21983,9 @@
     ],
     "generation": 9,
     "region": "paldea",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/909.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/909.png"
@@ -21992,7 +22037,9 @@
     ],
     "generation": 9,
     "region": "paldea",
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/912.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/912.png"
@@ -24318,26 +24365,6 @@
     "hasGigantamax": false,
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1020.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1020.png"
-  },
-  {
-    "id": 1021,
-    "slug": "raging-bolt",
-    "baseId": 1021,
-    "formId": 0,
-    "speciesName": "Raging Bolt",
-    "displayName": "Raging Bolt",
-    "types": [
-      "electric",
-      "dragon"
-    ],
-    "generation": 9,
-    "region": "paldea",
-    "tags": [
-      "paradox"
-    ],
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1021.png",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1021.png"
   },
   {
     "id": 1022,

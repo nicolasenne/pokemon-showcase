@@ -1,9 +1,13 @@
 import { writeFile } from 'node:fs/promises';
 import { formatPokemonName } from './utils/displayName.js';
 import { PARADOX_POKEMON, ULTRA_BEASTS, EXCLUDED_FORMS } from '../src/lib/constants/tags.js';
+import { STARTERS, FOSSIL } from '../src/lib/constants/groups.js';
 
 const POKEMON_LIMIT = 1025;
 const API_URL = `https://pokeapi.co/api/v2/pokemon?limit=${POKEMON_LIMIT}`;
+
+const speciesCache = new Map();
+const skippedForms = [];
 
 const REGION_BY_GENERATION = {
 	'generation-i': 'kanto',
@@ -17,8 +21,6 @@ const REGION_BY_GENERATION = {
 	'generation-ix': 'paldea'
 };
 
-const HISUI_POKEMON = new Set(['wyrdeer', 'ursaluna', 'kleavor', 'sneasler', 'overqwil']);
-
 const GENERATION_NUMBER = {
 	'generation-i': 1,
 	'generation-ii': 2,
@@ -30,6 +32,8 @@ const GENERATION_NUMBER = {
 	'generation-viii': 8,
 	'generation-ix': 9
 };
+
+const HISUI_POKEMON = new Set(['wyrdeer', 'ursaluna', 'kleavor', 'sneasler', 'overqwil']);
 
 function getIdFromUrl(url) {
 	return Number(url.split('/').filter(Boolean).pop());
@@ -67,48 +71,59 @@ function getFormTags(slug) {
 	return tags;
 }
 
-async function getPokemonDetails(url, baseId, formId) {
-	const response = await fetch(url);
+async function fetchWithRetry(url, retries = 3) {
+	for (let attempt = 1; attempt <= retries; attempt++) {
+		try {
+			const response = await fetch(url);
 
-	if (!response.ok) {
-		throw new Error(`Failed to fetch ${url}`);
-	}
+			if (response.status >= 500) {
+				throw new Error(`HTTP ${response.status}`);
+			}
 
-	const data = await response.json();
-	const species = await getSpeciesDetails(baseId);
+			return response;
+		} catch (error) {
+			console.error({
+				url,
+				attempt,
+				name: error.name,
+				message: error.message,
+				cause: error.cause
+			});
 
-	return {
-		id: data.id,
-		slug: data.name,
+			if (attempt === retries) {
+				throw error;
+			}
 
-		baseId,
-		formId,
+			await new Promise((resolve) =>
+				setTimeout(resolve, 1000 * attempt)
+			);
+		}
 
-		speciesName: formatPokemonName(data.name),
-		displayName: formatPokemonName(data.name),
-
-		types: data.types.map((type) => type.type.name),
-
-		generation: species.generation,
-		region: species.region,
-
-		tags: [...species.tags, ...getFormTags(data.name)],
-
-		hasGigantamax: data.name.includes('-gmax'),
-
-		spriteUrl: data.sprites.front_default,
-		imageUrl: data.sprites.other['official-artwork'].front_default
-	};
+			await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
+		}
 }
 
-async function getSpeciesDetails(id) {
-	const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
+
+async function getSpecies(id) {
+	if (speciesCache.has(id)) {
+		return speciesCache.get(id);
+	}
+
+	const response = await fetchWithRetry(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
 
 	if (!response.ok) {
 		throw new Error(`Failed to fetch species ${id}`);
 	}
 
 	const data = await response.json();
+
+	speciesCache.set(id, data);
+
+	return data;
+}
+
+async function getSpeciesDetails(id) {
+	const data = await getSpecies(id);
 
 	const tags = [];
 
@@ -124,11 +139,20 @@ async function getSpeciesDetails(id) {
 		tags.push('mythical');
 	}
 
+	if (STARTERS.has(data.name)) {
+		tags.push('starter');
+	}
+
+	if (FOSSIL.has(data.name)) {
+		tags.push('fossil');
+	}
+
 	const region = HISUI_POKEMON.has(data.name)
 		? 'hisui'
 		: REGION_BY_GENERATION[data.generation.name];
 
 	return {
+		id,
 		generation: GENERATION_NUMBER[data.generation.name],
 		region,
 		tags
@@ -136,28 +160,64 @@ async function getSpeciesDetails(id) {
 }
 
 async function getPokemonVarieties(id) {
-	const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
-
-	if (!response.ok) {
-		throw new Error(`Failed to fetch species ${id}`);
-	}
-
-	const data = await response.json();
+	const data = await getSpecies(id);
 
 	return data.varieties
 		.filter((variety) => !EXCLUDED_FORMS.has(variety.pokemon.name))
 		.map((variety) => variety.pokemon.url);
 }
 
+async function getPokemonDetails(url, species, formId) {
+	try {
+		const response = await fetchWithRetry(url);
+
+		if (!response.ok) {
+			console.warn(`Skipping ${url} (${response.status})`);
+			return null;
+		}
+
+		const data = await response.json();
+
+		return {
+			id: data.id,
+			slug: data.name,
+
+			baseId: species.id,
+			formId,
+
+			speciesName: formatPokemonName(data.name),
+			displayName: formatPokemonName(data.name),
+
+			types: data.types.map((type) => type.type.name),
+
+			generation: species.generation,
+			region: species.region,
+
+			tags: [...species.tags, ...getFormTags(data.name)],
+
+			hasGigantamax: data.name.includes('-gmax'),
+
+			spriteUrl: data.sprites.front_default,
+			imageUrl: data.sprites.other['official-artwork'].front_default
+		};
+	} catch (error) {
+		skippedForms.push(url);
+		console.warn(`Skipping broken form: ${url}`);
+		return null;
+	}
+}
+
 async function getPokemonVarietiesDetails(id) {
+	const species = await getSpeciesDetails(id);
 	const urls = await getPokemonVarieties(id);
 
-	const pokemon = await Promise.all(urls.map((url, index) => getPokemonDetails(url, id, index)));
+	const pokemon = (
+		await Promise.all(urls.map((url, index) => getPokemonDetails(url, species, index)))
+	).filter(Boolean);
 
 	const seen = new Set();
 
 	return pokemon.filter((entry) => {
-		// Só deduplicamos formas especiais
 		if (!entry.tags.includes('battle-only')) {
 			return true;
 		}
@@ -174,10 +234,26 @@ async function getPokemonVarietiesDetails(id) {
 	});
 }
 
+async function processInBatches(items, batchSize, fn) {
+	const results = [];
+
+	for (let i = 0; i < items.length; i += batchSize) {
+		const batch = items.slice(i, i + batchSize);
+
+		const batchResults = await Promise.all(batch.map(fn));
+
+		results.push(...batchResults);
+
+		console.log(`Processed ${Math.min(i + batch.length, items.length)}/${items.length}`);
+	}
+
+	return results;
+}
+
 async function main() {
 	console.log('Generating Pokémon data...');
 
-	const response = await fetch(API_URL);
+	const response = await fetchWithRetry(API_URL);
 
 	if (!response.ok) {
 		throw new Error('Failed to fetch Pokémon list');
@@ -186,14 +262,19 @@ async function main() {
 	const data = await response.json();
 
 	const pokemon = (
-		await Promise.all(
-			data.results.map((entry) => getPokemonVarietiesDetails(getIdFromUrl(entry.url)))
+		await processInBatches(data.results, 10, (entry) =>
+			getPokemonVarietiesDetails(getIdFromUrl(entry.url))
 		)
 	).flat();
 
 	await writeFile('./src/lib/data/pokemon.json', JSON.stringify(pokemon, null, 2));
 
 	console.log(`Saved ${pokemon.length} Pokémon.`);
+
+	if (skippedForms.length > 0) {
+		console.log('\nSkipped forms:');
+		skippedForms.forEach((url) => console.log(`- ${url}`));
+	}
 }
 
 main().catch(console.error);
