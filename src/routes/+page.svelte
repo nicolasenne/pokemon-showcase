@@ -7,6 +7,10 @@
 	import { REGIONS } from '$lib/constants/regions';
 	import { POKEMON_TYPES } from '$lib/constants/types';
 	import { FORM_OPTIONS, matchesForm } from '$lib/filters/forms';
+	import {
+	GROUP_OPTIONS,
+	matchesGroup
+} from '$lib/filters/groups';
 
 	// Utils
 	import { matchesRegion } from '$lib/filters/regions.js';
@@ -31,14 +35,16 @@
 	let allPokemon = $state([]);
 	let selectedType = $state('all');
 	let selectedRegion = $state('all');
+	let selectedForm = $state('all');
+	let selectedGroup = $state('all');
 	let hasActiveFilters = $derived(
 		selectedType !== 'all' ||
 		selectedRegion !== 'all' ||
-		selectedForm !== 'all'
+		selectedForm !== 'all' ||
+		selectedGroup !== 'all'
 	);
 	let isDarkMode = $state(false);
 	let loaded = $state(false);
-	let selectedForm = $state('all');
 
 	onMount(async () => {
 		allPokemon = pokemonData;
@@ -65,7 +71,8 @@
 				matchesSearch &&
 				matchesType &&
 				matchesRegion(pokemon, selectedRegion) &&
-				matchesForm(pokemon, selectedForm)
+				matchesForm(pokemon, selectedForm) &&
+				matchesGroup(pokemon, selectedGroup)
 			);
 		})
 	);
@@ -86,6 +93,7 @@
 		selectedType = 'all';
 		selectedRegion = 'all';
 		selectedForm = 'all';
+		selectedGroup = 'all';
 	}
 	
 	// Add Pokémon
@@ -208,6 +216,26 @@
 					</div>
 				</div>
 
+				<!-- Groups -->
+				<div class="select-wrapper">
+				<select bind:value={selectedGroup}>
+					{#each GROUP_OPTIONS as option}
+						<option value={option.value}>
+							{option.label}
+						</option>
+					{/each}
+				</select>
+
+				<span class="arrow">
+					<svg width="24" height="24" viewBox="0 0 24 24">
+						<path
+							d="M4.293 8.293a1 1 0 0 1 1.414 0L12 14.586l6.293-6.293a1 1 0 1 1 1.414 1.414l-7 7a1 1 0 0 1-1.414 0l-7-7a1 1 0 0 1 0-1.414Z"
+							fill="#6b7280"
+						/>
+					</svg>
+				</span>
+				</div>
+
 				<!-- Forms -->
 				<div class="select-wrapper">
 					<select bind:value={selectedForm}>
@@ -227,7 +255,7 @@
 						</svg>
 					</span>
 				</div>
-				
+
 				<!-- Clear Filters -->
 					<button
 						class="clear-filters"
@@ -311,7 +339,7 @@
 		text-transform: capitalize;
 		cursor: pointer;
 		appearance: none;
-		min-width: 140px;
+		min-width: 160px;
 		-webkit-appearance: none;
 		-moz-appearance: none;
 	}
