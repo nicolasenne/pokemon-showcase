@@ -358,6 +358,9 @@
 	}
 
 	@media (max-width: 600px) {
+		.container {
+			padding: 1rem;
+		}
 		.team-grid {
 			grid-template-columns: repeat(2, 1fr);
 		}
@@ -368,7 +371,7 @@
 		.type-filter {
 			width: 100%;
 			display: grid;
-			grid-template-columns: repeat(3, 1fr);
+			grid-template-columns: repeat(2, 1fr);
 		}
 		.type-filter select {
 			min-width: 100%;
