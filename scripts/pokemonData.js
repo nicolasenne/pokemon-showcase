@@ -203,9 +203,9 @@ async function getPokemonDetails(url, species, formId) {
 }
 
 function logFailedRequest(id, url, error) {
-	const code = error.cause?.code ?? error.message.match(/\d{3}/)?.[0] ?? 'UNKNOWN';
+	// const code = error.cause?.code ?? error.message.match(/\d{3}/)?.[0] ?? 'UNKNOWN';
 
-	console.log(`❌ Failed - ${id} - ${code} - ${url} - ${error.message}`);
+	console.log(`❌ ${error.message}`);
 }
 
 async function safeGetPokemonDetails(url, species, formId) {

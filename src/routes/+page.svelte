@@ -20,6 +20,11 @@
 		saveTheme,
 		loadTheme
 	} from '$lib/utils/storage';
+	import {
+		getTeamFromUrl,
+		updateTeamUrl,
+		copyTeamLink
+	} from '$lib/utils/share';
 
 	// Components
 	import PokemonCard from '$lib/components/PokemonCard.svelte';
@@ -48,7 +53,8 @@
 
 	onMount(async () => {
 		allPokemon = pokemonData;
-		team = loadTeam();
+		const sharedTeam = getTeamFromUrl(allPokemon);
+		team = sharedTeam ?? loadTeam();
 		isDarkMode = loadTheme();
 
 		loaded = true;
@@ -79,8 +85,11 @@
 
 	$effect(() => {
 		if (!loaded) return;
+
 		saveTeam(team);
 		saveTheme(isDarkMode);
+		
+		updateTeamUrl(team);
 	});
 
 	// Filter by Type
@@ -406,8 +415,6 @@
 		}
 		.clear-filters {
 			width: 100%;
-			text-align: center;
-			grid-column-start: 2;
 		}
 	}
 </style>
