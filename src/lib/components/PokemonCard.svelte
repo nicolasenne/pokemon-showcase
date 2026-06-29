@@ -1,16 +1,24 @@
 <script>
 	import { TYPE_COLORS } from '$lib/constants/types';
 
-	let {
-		id,
-		displayName,
-		imageUrl,
-		types = ['normal'],
-		onRemove
-	} = $props();
+let {
+	id,
+	displayName,
+	imageUrl,
+	isShiny = false,
+	types = ['normal'],
+	onRemove,
+	onToggleShiny
+} = $props();
 
 	let primaryType = $derived(types[0]);
 	let secondaryType = $derived(types[1] ?? primaryType);
+	let shinyImageUrl = $derived(
+		`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/${id}.png`
+	);
+	let currentImage = $derived(
+		isShiny ? shinyImageUrl : imageUrl
+	);
 </script>
 
 <div
@@ -20,9 +28,16 @@
     background-color: ${TYPE_COLORS[primaryType]}25;
   `}
 >
+	<button class="shiny-button" onclick={() => onToggleShiny(id)} > ✧ </button>
 	<button class="remove-button" onclick={() => onRemove(id)}> ✕ </button>
 
-	<img src={imageUrl} alt={displayName} />
+	<img
+		src={currentImage}
+		alt={displayName}
+		onerror={(event) => {
+			event.currentTarget.src = imageUrl;
+		}}
+	/>
 	<h3>{displayName}</h3>
 	<div class="types">
 		{#each types as type, i (i)}
@@ -67,6 +82,24 @@
 		transition: opacity 0.15s ease;
 	}
 	.pokemon-card:hover .remove-button {
+		opacity: 1;
+		pointer-events: auto;
+	}
+	.shiny-button {
+		position: absolute;
+		top: 10px;
+		left: 10px;
+		width: 28px;
+		height: 28px;
+		border: none;
+		border-radius: 999px;
+		cursor: pointer;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.15s ease;
+		font-size: 1.3rem;
+	}
+	.pokemon-card:hover .shiny-button {
 		opacity: 1;
 		pointer-events: auto;
 	}

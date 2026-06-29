@@ -22,8 +22,7 @@
 	} from '$lib/utils/storage';
 	import {
 		getTeamFromUrl,
-		updateTeamUrl,
-		copyTeamLink
+		updateTeamUrl
 	} from '$lib/utils/share';
 
 	// Components
@@ -51,10 +50,24 @@
 	let isDarkMode = $state(false);
 	let loaded = $state(false);
 
-	onMount(async () => {
+	onMount(() => {
 		allPokemon = pokemonData;
+
+		const savedTeam = loadTeam();
 		const sharedTeam = getTeamFromUrl(allPokemon);
-		team = sharedTeam ?? loadTeam();
+
+		if (sharedTeam) {
+			team = sharedTeam.map((pokemon) => {
+				const savedPokemon = savedTeam.find(
+					(saved) => saved.id === pokemon.id
+				);
+
+				return savedPokemon ?? pokemon;
+			});
+		} else {
+			team = savedTeam;
+		}
+
 		isDarkMode = loadTheme();
 
 		loaded = true;
@@ -115,8 +128,16 @@
 			return;
 		}
 
-		team = [...team, pokemon];
+		team = [
+			...team,
+			{
+				...pokemon,
+				isShiny: false
+			}
+		];
+
 		search = '';
+		console.log(team);
 	}
 
 	// Remove Pokémon
@@ -136,6 +157,18 @@
 		}
 
 		addPokemon(pokemon);
+	}
+
+	// Toggle Shiny
+	function toggleShiny(id) {
+		team = team.map((pokemon) =>
+			pokemon.id === id
+				? {
+						...pokemon,
+						isShiny: !pokemon.isShiny
+					}
+				: pokemon
+		);
 	}
 
 	// Toggle Dark Mode
@@ -162,6 +195,7 @@
 				<PokemonCard
 					{...pokemon}
 					onRemove={removePokemon}
+					onToggleShiny={toggleShiny}
 				/>
 			{/each}
 

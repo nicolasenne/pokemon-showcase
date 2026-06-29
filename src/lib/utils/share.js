@@ -8,7 +8,13 @@ export function getTeamFromUrl(allPokemon) {
 
 	const ids = teamParam.split('-').map(Number).filter(Boolean);
 
-	return ids.map((id) => allPokemon.find((pokemon) => pokemon.id === id)).filter(Boolean);
+	return ids
+		.map((id) => allPokemon.find((pokemon) => pokemon.id === id))
+		.filter(Boolean)
+		.map((pokemon) => ({
+			...pokemon,
+			isShiny: false
+		}));
 }
 
 export function updateTeamUrl(team) {
