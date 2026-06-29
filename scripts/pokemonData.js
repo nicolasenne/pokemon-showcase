@@ -198,7 +198,9 @@ async function getPokemonDetails(url, species, formId) {
 		hasGigantamax: data.name.includes('-gmax'),
 
 		spriteUrl: data.sprites.front_default,
-		imageUrl: data.sprites.other['official-artwork'].front_default
+		imageUrl: data.sprites.other['official-artwork'].front_default,
+
+		shinyImageUrl: data.sprites.other['official-artwork'].front_shiny
 	};
 }
 

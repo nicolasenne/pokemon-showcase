@@ -5,6 +5,7 @@ let {
 	id,
 	displayName,
 	imageUrl,
+	shinyImageUrl,
 	isShiny = false,
 	types = ['normal'],
 	onRemove,
@@ -13,9 +14,6 @@ let {
 
 	let primaryType = $derived(types[0]);
 	let secondaryType = $derived(types[1] ?? primaryType);
-	let shinyImageUrl = $derived(
-		`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/${id}.png`
-	);
 	let currentImage = $derived(
 		isShiny ? shinyImageUrl : imageUrl
 	);
@@ -34,9 +32,6 @@ let {
 	<img
 		src={currentImage}
 		alt={displayName}
-		onerror={(event) => {
-			event.currentTarget.src = imageUrl;
-		}}
 	/>
 	<h3>{displayName}</h3>
 	<div class="types">
