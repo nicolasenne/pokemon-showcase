@@ -1,5 +1,7 @@
 <script>
 	import { TYPE_COLORS } from '$lib/constants/types';
+	import ShinyIcon from '$lib/icons/Shiny.svelte';
+	import CloseIcon from '$lib/icons/Close.svelte';
 
 let {
 	id,
@@ -26,8 +28,13 @@ let {
     background-color: ${TYPE_COLORS[primaryType]}25;
   `}
 >
-	<button class="shiny-button" onclick={() => onToggleShiny(id)} > ✧ </button>
-	<button class="remove-button" onclick={() => onRemove(id)}> ✕ </button>
+	<button class="shiny-button" onclick={() => onToggleShiny(id)}>
+		<ShinyIcon />
+	</button>
+
+	<button class="remove-button" onclick={() => onRemove(id)}>
+		<CloseIcon />
+	</button>
 
 	<img
 		src={currentImage}
@@ -65,10 +72,8 @@ let {
 	}
 	.remove-button {
 		position: absolute;
-		top: 10px;
-		right: 10px;
-		width: 28px;
-		height: 28px;
+		top: 15px;
+		right: 15px;
 		border: none;
 		border-radius: 999px;
 		cursor: pointer;
@@ -82,10 +87,8 @@ let {
 	}
 	.shiny-button {
 		position: absolute;
-		top: 10px;
-		left: 10px;
-		width: 28px;
-		height: 28px;
+		top: 15px;
+		left: 15px;
 		border: none;
 		border-radius: 999px;
 		cursor: pointer;

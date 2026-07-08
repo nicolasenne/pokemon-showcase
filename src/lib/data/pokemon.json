@@ -216,6 +216,29 @@
     "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/10035.png"
   },
   {
+    "id": 10196,
+    "slug": "charizard-gmax",
+    "baseId": 6,
+    "formId": 3,
+    "speciesName": "Charizard G-Max",
+    "displayName": "Charizard G-Max",
+    "types": [
+      "fire",
+      "flying"
+    ],
+    "generation": 1,
+    "region": "kanto",
+    "tags": [
+      "gigantamax",
+      "battle-only",
+      "starter"
+    ],
+    "hasGigantamax": true,
+    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10196.png",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10196.png",
+    "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/10196.png"
+  },
+  {
     "id": 7,
     "slug": "squirtle",
     "baseId": 7,
@@ -854,6 +877,24 @@
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10085.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10085.png",
     "shinyImageUrl": null
+  },
+  {
+    "id": 10094,
+    "slug": "pikachu-original-cap",
+    "baseId": 25,
+    "formId": 7,
+    "speciesName": "Pikachu Original Cap",
+    "displayName": "Pikachu Original Cap",
+    "types": [
+      "electric"
+    ],
+    "generation": 1,
+    "region": "kanto",
+    "tags": [],
+    "hasGigantamax": false,
+    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10094.png",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10094.png",
+    "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/10094.png"
   },
   {
     "id": 10095,
@@ -25853,6 +25894,27 @@
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1020.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1020.png",
     "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/1020.png"
+  },
+  {
+    "id": 1021,
+    "slug": "raging-bolt",
+    "baseId": 1021,
+    "formId": 0,
+    "speciesName": "Raging Bolt",
+    "displayName": "Raging Bolt",
+    "types": [
+      "electric",
+      "dragon"
+    ],
+    "generation": 9,
+    "region": "paldea",
+    "tags": [
+      "paradox"
+    ],
+    "hasGigantamax": false,
+    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1021.png",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1021.png",
+    "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/1021.png"
   },
   {
     "id": 1022,

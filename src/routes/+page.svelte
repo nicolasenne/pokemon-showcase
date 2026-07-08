@@ -8,9 +8,12 @@
 	import { POKEMON_TYPES } from '$lib/constants/types';
 	import { FORM_OPTIONS, matchesForm } from '$lib/filters/forms';
 	import {
-	GROUP_OPTIONS,
-	matchesGroup
-} from '$lib/filters/groups';
+		GROUP_OPTIONS,
+		matchesGroup
+	} from '$lib/filters/groups';
+
+	// Icons
+	import ChevronDown from '$lib/icons/ChevronDown.svelte';
 
 	// Utils
 	import { matchesRegion } from '$lib/filters/regions.js';
@@ -228,14 +231,9 @@
 							</option>
 						{/each}
 					</select>
-					<span class="arrow"
-						><svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-							><path
-								d="M4.293 8.293a1 1 0 0 1 1.414 0L12 14.586l6.293-6.293a1 1 0 1 1 1.414 1.414l-7 7a1 1 0 0 1-1.414 0l-7-7a1 1 0 0 1 0-1.414Z"
-								fill="#6b7280"
-							/></svg
-						></span
-					>
+					<span class="arrow">
+						<ChevronDown />
+					</span>
 				</div>
 
 				<!-- Regions -->
@@ -248,14 +246,9 @@
 								</option>
 							{/each}
 						</select>
-						<span class="arrow"
-							><svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-								><path
-									d="M4.293 8.293a1 1 0 0 1 1.414 0L12 14.586l6.293-6.293a1 1 0 1 1 1.414 1.414l-7 7a1 1 0 0 1-1.414 0l-7-7a1 1 0 0 1 0-1.414Z"
-									fill="#6b7280"
-								/></svg
-							></span
-						>
+						<span class="arrow">
+							<ChevronDown />
+						</span>
 					</div>
 				</div>
 
@@ -270,12 +263,7 @@
 				</select>
 
 				<span class="arrow">
-					<svg width="24" height="24" viewBox="0 0 24 24">
-						<path
-							d="M4.293 8.293a1 1 0 0 1 1.414 0L12 14.586l6.293-6.293a1 1 0 1 1 1.414 1.414l-7 7a1 1 0 0 1-1.414 0l-7-7a1 1 0 0 1 0-1.414Z"
-							fill="#6b7280"
-						/>
-					</svg>
+					<ChevronDown />
 				</span>
 				</div>
 
@@ -290,12 +278,7 @@
 					</select>
 
 					<span class="arrow">
-						<svg width="24" height="24" viewBox="0 0 24 24">
-							<path
-								d="M4.293 8.293a1 1 0 0 1 1.414 0L12 14.586l6.293-6.293a1 1 0 1 1 1.414 1.414l-7 7a1 1 0 0 1-1.414 0l-7-7a1 1 0 0 1 0-1.414Z"
-								fill="#6b7280"
-							/>
-						</svg>
+						<ChevronDown />
 					</span>
 				</div>
 

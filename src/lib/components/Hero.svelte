@@ -1,4 +1,7 @@
 <script>
+	import Sun from '$lib/icons/Sun.svelte';
+	import Moon from '$lib/icons/Moon.svelte';
+
 	let { isDarkMode, toggleDarkMode } = $props();
 </script>
 
@@ -6,7 +9,7 @@
 	<div class="hero-top">
 		<div>
 			<h1>Pokémon Team Showcase</h1>
-			<p>Build and customize your Pokémon team with type and region filters.</p>
+			<p>A modern Pokémon Team Builder with advanced filters, forms, regions and shareable teams.</p>
 		</div>
 		<div class="hero-links">
 			<a
@@ -24,30 +27,9 @@
 			</a>
 			<button class="icon-button" onclick={toggleDarkMode}>
 				{#if isDarkMode}
-					<svg
-						viewBox="0 0 24 24"
-						width="28"
-						height="28"
-						fill="none"
-						stroke="#5f6da0"
-						stroke-width="2"
-					>
-						<circle cx="12" cy="12" r="5" />
-						<line x1="12" y1="1" x2="12" y2="3" />
-						<line x1="12" y1="21" x2="12" y2="23" />
-						<line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-						<line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-						<line x1="1" y1="12" x2="3" y2="12" />
-						<line x1="21" y1="12" x2="23" y2="12" />
-						<line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-						<line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-					</svg>
+					<Sun />
 				{:else}
-					<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-						<path
-							d="M21 12.79A9 9 0 1 1 11.21 3c0 .34.02.67.05 1A7 7 0 0 0 20 12.74c.34.03.67.05 1 .05z"
-						/>
-					</svg>
+					<Moon />
 				{/if}
 			</button>
 		</div>
@@ -70,15 +52,17 @@
 	}
 	.hero-top h1 {
 		font-size: 1.5rem;
-		text-transform: uppercase;
 	}
 	.hero p {
 		color: #6b7280;
 		font-size: 0.9rem;
 		margin: 0;
 	}
+	.hero .icon-button,
 	.hero svg {
-		fill: #5f6da0;
+		color: #5f6da0;
+		fill: currentColor;
+		stroke: currentColor;
 		cursor: pointer;
 	}
 

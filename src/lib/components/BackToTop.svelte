@@ -1,5 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
+	import ArrowUp from '$lib/icons/ArrowUp.svelte';
 
 	let showBackToTop = $state(false);
 
@@ -25,17 +26,7 @@
 
 {#if showBackToTop}
 	<button class="back-to-top" onclick={scrollToTop} aria-label="Back to top">
-		<svg
-			width="20"
-			height="20"
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="2"
-		>
-			<path d="M12 19V5" />
-			<path d="m5 12 7-7 7 7" />
-		</svg>
+		<ArrowUp />
 	</button>
 {/if}
 
