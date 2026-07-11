@@ -219,7 +219,10 @@
 				<!-- <label for="type-select"> Filter by </label> -->
 
 				<!-- Types -->
-				<div class="select-wrapper">
+				<div 
+					class:selected={selectedType !== 'all'}
+					class="select-wrapper"
+					>
 					<select
 						id="type-select"
 						bind:value={selectedType}
@@ -237,7 +240,7 @@
 				</div>
 
 				<!-- Regions -->
-				<div class="select-wrapper">
+				<div class:selected={selectedRegion !== 'all'} class="select-wrapper">
 					<div class="region-filter">
 						<select id="region-select" bind:value={selectedRegion}>
 							{#each REGIONS as region}
@@ -253,7 +256,7 @@
 				</div>
 
 				<!-- Groups -->
-				<div class="select-wrapper">
+				<div class:selected={selectedGroup !== 'all'} class="select-wrapper">
 				<select bind:value={selectedGroup}>
 					{#each GROUP_OPTIONS as option}
 						<option value={option.value}>
@@ -268,7 +271,7 @@
 				</div>
 
 				<!-- Forms -->
-				<div class="select-wrapper">
+				<div class:selected={selectedForm !== 'all'} class="select-wrapper">
 					<select bind:value={selectedForm}>
 						{#each FORM_OPTIONS as form}
 							<option value={form.value}>
@@ -374,6 +377,11 @@
 		position: relative;
 	}
 
+	.select-wrapper.selected {
+		border-radius: 8px;
+		border: 1px solid var(--pokemon-blue);
+	}
+
 	.arrow {
 		position: absolute;
 		right: 12px;
@@ -408,6 +416,11 @@
 	@media (max-width: 900px) {
 		.team-grid {
 			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.pokedex-filters {
+			flex-direction: column;
+			align-items: stretch;
 		}
 	}
 

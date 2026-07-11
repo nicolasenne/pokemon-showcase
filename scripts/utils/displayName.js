@@ -77,5 +77,9 @@ export function formatPokemonName(name) {
 		return 'Tauros (Paldean)';
 	}
 
+	if (name.startsWith('minior-') && name.endsWith('-meteor')) {
+		return 'Minior Meteor';
+	}
+
 	return name.split('-').map(capitalize).join(' ');
 }

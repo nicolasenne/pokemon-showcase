@@ -12,11 +12,10 @@ import {
 const POKEMON_LIMIT = 1025;
 const API_URL = `https://pokeapi.co/api/v2/pokemon?limit=${POKEMON_LIMIT}`;
 
-const TEMPORARY_API_FAILURES = new Set([
-	10196, // charizard-gmax
-	10094, // pikachu-original-cap
-	1021 // raging-bolt
-]);
+const API = {
+	pokemon: (id) => `https://pokeapi.co/api/v2/pokemon/${id}`,
+	species: (id) => `https://pokeapi.co/api/v2/pokemon-species/${id}`
+};
 
 const REGION_BY_GENERATION = {
 	'generation-i': 'kanto',
@@ -78,25 +77,38 @@ function getBaseSlug(slug) {
 		.replace(/-paldea.*$/, '');
 }
 
-function getFormTags(slug) {
+function shouldExcludeForm(slug) {
+	return (
+		EXCLUDED_FORMS.has(slug) ||
+		slug.includes('-totem') ||
+		slug.endsWith('-starter') ||
+		(slug.startsWith('minior-') && slug.includes('-meteor') && slug !== 'minior-red-meteor')
+	);
+}
+
+function getFormTags(pokemon) {
 	const tags = [];
-	const baseSlug = getBaseSlug(slug);
+	const baseSlug = getBaseSlug(pokemon.slug);
 
 	// Forms
-	if (slug.includes('-mega')) {
-		tags.push('mega', 'battle-only');
+	if (pokemon.isMega) {
+		tags.push('mega');
 	}
 
-	if (slug.includes('-gmax')) {
-		tags.push('gigantamax', 'battle-only');
+	if (pokemon.hasGigantamax) {
+		tags.push('gigantamax');
+	}
+
+	if (pokemon.isBattleOnly) {
+		tags.push('battle-only');
 	}
 
 	if (
-		slug.endsWith('-alola') ||
-		slug.endsWith('-galar') ||
-		slug.endsWith('-hisui') ||
-		slug.endsWith('-paldea') ||
-		slug.includes('-paldea-')
+		pokemon.slug.endsWith('-alola') ||
+		pokemon.slug.endsWith('-galar') ||
+		pokemon.slug.endsWith('-hisui') ||
+		pokemon.slug.endsWith('-paldea') ||
+		pokemon.slug.includes('-paldea-')
 	) {
 		tags.push('regional');
 	}
@@ -142,7 +154,7 @@ function dedupeBattleOnlyForms(pokemon) {
 }
 
 async function getSpecies(id) {
-	const data = await fetchJson(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
+	const data = await fetchJson(API.species(id));
 
 	const tags = [];
 
@@ -164,19 +176,47 @@ async function getSpecies(id) {
 
 	return {
 		id,
-
 		generation: GENERATION_NUMBER[data.generation.name],
 		region,
 		tags,
 
 		varieties: data.varieties
-			.filter((variety) => !EXCLUDED_FORMS.has(variety.pokemon.name))
-			.map((variety) => variety.pokemon.url)
+			.filter((variety) => !shouldExcludeForm(variety.pokemon.name))
+			.map((variety) => ({
+				url: variety.pokemon.url,
+				isDefault: variety.is_default
+			}))
 	};
 }
 
-async function getPokemonDetails(url, species, formId) {
+async function getPokemonForm(url) {
 	const data = await fetchJson(url);
+
+	return {
+		isDefault: data.is_default,
+		isBattleOnly: data.is_battle_only,
+		isMega: data.is_mega,
+		formName: data.form_name || null
+	};
+}
+
+async function getPokemonDetails(url, species, formId, isDefault) {
+	const data = await fetchJson(url);
+
+	const form = data.forms?.[0]
+		? await getPokemonForm(data.forms[0].url)
+		: {
+				isBattleOnly: false,
+				isMega: false,
+				formName: null
+			};
+
+	const formData = {
+		slug: data.name,
+		isMega: form.isMega,
+		isBattleOnly: form.isBattleOnly,
+		hasGigantamax: data.name.includes('-gmax')
+	};
 
 	return {
 		id: data.id,
@@ -184,6 +224,7 @@ async function getPokemonDetails(url, species, formId) {
 
 		baseId: species.id,
 		formId,
+		isDefault,
 
 		speciesName: formatPokemonName(data.name),
 		displayName: formatPokemonName(data.name),
@@ -193,13 +234,16 @@ async function getPokemonDetails(url, species, formId) {
 		generation: species.generation,
 		region: species.region,
 
-		tags: [...species.tags, ...getFormTags(data.name)],
+		tags: [...species.tags, ...getFormTags(formData)],
 
-		hasGigantamax: data.name.includes('-gmax'),
+		isBattleOnly: form.isBattleOnly,
+		isMega: form.isMega,
+		formName: form.formName,
+
+		hasGigantamax: formData.hasGigantamax,
 
 		spriteUrl: data.sprites.front_default,
 		imageUrl: data.sprites.other['official-artwork'].front_default,
-
 		shinyImageUrl: data.sprites.other['official-artwork'].front_shiny
 	};
 }
@@ -210,11 +254,11 @@ function logFailedRequest(id, url, error) {
 	console.log(`❌ ${error.message}`);
 }
 
-async function safeGetPokemonDetails(url, species, formId) {
+async function safeGetPokemonDetails(url, species, formId, isDefault) {
 	const id = getIdFromUrl(url);
 
 	try {
-		return await getPokemonDetails(url, species, formId);
+		return await getPokemonDetails(url, species, formId, isDefault);
 	} catch (error) {
 		logFailedRequest(id, url, error);
 
@@ -227,7 +271,9 @@ async function getPokemonVarietiesDetails(id) {
 
 	const pokemon = (
 		await Promise.all(
-			species.varieties.map((url, index) => safeGetPokemonDetails(url, species, index))
+			species.varieties.map((variety, index) =>
+				safeGetPokemonDetails(variety.url, species, index, variety.isDefault)
+			)
 		)
 	).filter(Boolean);
 

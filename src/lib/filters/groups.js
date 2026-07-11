@@ -13,5 +13,6 @@ export function matchesGroup(pokemon, selectedGroup) {
 	if (selectedGroup === 'all') {
 		return true;
 	}
+
 	return pokemon.tags.includes(selectedGroup);
 }
