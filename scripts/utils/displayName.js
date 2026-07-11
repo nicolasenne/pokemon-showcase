@@ -20,6 +20,30 @@ export function formatPokemonName(name) {
 		'chi-yu': 'Chi-Yu'
 	};
 
+	if (name.startsWith('tauros-paldea')) {
+		if (name.includes('blaze')) {
+			return 'Tauros (Paldean Blaze Breed)';
+		}
+
+		if (name.includes('aqua')) {
+			return 'Tauros (Paldean Aqua Breed)';
+		}
+
+		return 'Tauros (Paldean)';
+	}
+
+	if (name.startsWith('minior-') && name.endsWith('-meteor')) {
+		return 'Minior Meteor';
+	}
+
+	if (name === 'mimikyu-disguised') {
+		return 'Mimikyu';
+	}
+
+	if (name === 'tatsugiri-stretchy-mega') {
+		return 'Mega Tatsugiri';
+	}
+
 	if (name.endsWith('-male')) {
 		return formatPokemonName(name.replace('-male', ''));
 	}
@@ -63,22 +87,6 @@ export function formatPokemonName(name) {
 
 			return `${formatPokemonName(base)} (${label})`;
 		}
-	}
-
-	if (name.startsWith('tauros-paldea')) {
-		if (name.includes('blaze')) {
-			return 'Tauros (Paldean Blaze Breed)';
-		}
-
-		if (name.includes('aqua')) {
-			return 'Tauros (Paldean Aqua Breed)';
-		}
-
-		return 'Tauros (Paldean)';
-	}
-
-	if (name.startsWith('minior-') && name.endsWith('-meteor')) {
-		return 'Minior Meteor';
 	}
 
 	return name.split('-').map(capitalize).join(' ');

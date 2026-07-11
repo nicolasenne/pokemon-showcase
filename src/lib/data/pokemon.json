@@ -23506,8 +23506,8 @@
     "baseId": 778,
     "formId": 0,
     "isDefault": true,
-    "speciesName": "Mimikyu Disguised",
-    "displayName": "Mimikyu Disguised",
+    "speciesName": "Mimikyu",
+    "displayName": "Mimikyu",
     "types": [
       "ghost",
       "fairy"
@@ -23522,31 +23522,6 @@
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/778.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/778.png",
     "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/778.png"
-  },
-  {
-    "id": 10143,
-    "slug": "mimikyu-busted",
-    "baseId": 778,
-    "formId": 1,
-    "isDefault": false,
-    "speciesName": "Mimikyu Busted",
-    "displayName": "Mimikyu Busted",
-    "types": [
-      "ghost",
-      "fairy"
-    ],
-    "generation": 7,
-    "region": "alola",
-    "tags": [
-      "battle-only"
-    ],
-    "isBattleOnly": true,
-    "isMega": false,
-    "formName": "busted",
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10143.png",
-    "imageUrl": null,
-    "shinyImageUrl": null
   },
   {
     "id": 779,
@@ -29573,65 +29548,13 @@
     "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/10259.png"
   },
   {
-    "id": 10322,
-    "slug": "tatsugiri-curly-mega",
-    "baseId": 978,
-    "formId": 3,
-    "isDefault": false,
-    "speciesName": "Mega Tatsugiri Curly",
-    "displayName": "Mega Tatsugiri Curly",
-    "types": [
-      "dragon",
-      "water"
-    ],
-    "generation": 9,
-    "region": "paldea",
-    "tags": [
-      "mega",
-      "battle-only"
-    ],
-    "isBattleOnly": true,
-    "isMega": true,
-    "formName": "mega",
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10322.png",
-    "imageUrl": null,
-    "shinyImageUrl": null
-  },
-  {
-    "id": 10323,
-    "slug": "tatsugiri-droopy-mega",
-    "baseId": 978,
-    "formId": 4,
-    "isDefault": false,
-    "speciesName": "Mega Tatsugiri Droopy",
-    "displayName": "Mega Tatsugiri Droopy",
-    "types": [
-      "dragon",
-      "water"
-    ],
-    "generation": 9,
-    "region": "paldea",
-    "tags": [
-      "mega",
-      "battle-only"
-    ],
-    "isBattleOnly": true,
-    "isMega": true,
-    "formName": "mega",
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10323.png",
-    "imageUrl": null,
-    "shinyImageUrl": null
-  },
-  {
     "id": 10324,
     "slug": "tatsugiri-stretchy-mega",
     "baseId": 978,
     "formId": 5,
     "isDefault": false,
-    "speciesName": "Mega Tatsugiri Stretchy",
-    "displayName": "Mega Tatsugiri Stretchy",
+    "speciesName": "Mega Tatsugiri",
+    "displayName": "Mega Tatsugiri",
     "types": [
       "dragon",
       "water"

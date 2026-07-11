@@ -218,6 +218,13 @@ async function getPokemonDetails(url, species, formId, isDefault) {
 		hasGigantamax: data.name.includes('-gmax')
 	};
 
+	const imageUrl = data.sprites.other['official-artwork'].front_default;
+	const shinyImageUrl = data.sprites.other['official-artwork'].front_shiny;
+
+	if (!imageUrl) {
+		return null;
+	}
+
 	return {
 		id: data.id,
 		slug: data.name,
@@ -243,8 +250,8 @@ async function getPokemonDetails(url, species, formId, isDefault) {
 		hasGigantamax: formData.hasGigantamax,
 
 		spriteUrl: data.sprites.front_default,
-		imageUrl: data.sprites.other['official-artwork'].front_default,
-		shinyImageUrl: data.sprites.other['official-artwork'].front_shiny
+		imageUrl,
+		shinyImageUrl
 	};
 }
 
