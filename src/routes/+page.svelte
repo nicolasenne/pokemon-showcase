@@ -1,6 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import pokemonData from '$lib/data/pokemon.json';
+	import { flip } from 'svelte/animate';
 
 	// Constants
 	import { MAX_TEAM_SIZE } from '$lib/constants/team';
@@ -40,6 +41,7 @@
 	let team = $state([]);
 	let search = $state('');
 	let allPokemon = $state([]);
+	let draggingPokemonId = $state(null);
 	let selectedType = $state('all');
 	let selectedRegion = $state('all');
 	let selectedForm = $state('all');
@@ -107,6 +109,34 @@
 		
 		updateTeamUrl(team);
 	});
+
+	// Reorder Pokémon
+	function swapPokemon(fromId, toId) {
+
+		if (fromId === toId) return;
+		const from = team.findIndex((p) => p.id === fromId);
+		const to = team.findIndex((p) => p.id === toId);
+		const newTeam = [...team];
+		[newTeam[from], newTeam[to]] = [newTeam[to], newTeam[from]];
+		team = newTeam;
+	}
+
+	function startDrag(event, id) {
+		draggingPokemonId = id;
+
+		event.dataTransfer.effectAllowed = 'move';
+		event.dataTransfer.setDragImage(event.currentTarget, 100, 100);
+	}
+
+	function endDrag(id) {
+		if (draggingPokemonId === null) return;
+		swapPokemon(draggingPokemonId, id);
+		cancelDrag();
+	}
+
+	function cancelDrag() {
+		draggingPokemonId = null;
+	}
 
 	// Filter by Type
 	function filterByType(type) {
@@ -195,11 +225,25 @@
 		<h2>My Team</h2>
 		<div class="team-grid">
 			{#each team as pokemon (pokemon.id)}
-				<PokemonCard
-					{...pokemon}
-					onRemove={removePokemon}
-					onToggleShiny={toggleShiny}
-				/>
+				<button
+					animate:flip={{
+						duration: 300
+					}}
+					type="button"
+					class="team-card-button"
+					class:dragging={draggingPokemonId === pokemon.id}
+					draggable="true"
+					ondragstart={(event) => startDrag(event, pokemon.id)}
+					ondragend={cancelDrag}
+					ondragover={(e) => e.preventDefault()}
+					ondrop={() => endDrag(pokemon.id)}
+				>
+					<PokemonCard
+						{...pokemon}
+						onRemove={removePokemon}
+						onToggleShiny={toggleShiny}
+					/>
+				</button>
 			{/each}
 
 			{#each Array(emptySlots) as _, i (i)}
@@ -336,6 +380,17 @@
 		display: grid;
 		grid-template-columns: repeat(6, 1fr);
 		gap: 1rem;
+	}
+	.team-card-button {
+		all: unset;
+		display: block;
+		cursor: grab;
+	}
+	.team-card-button:active {
+		cursor: grabbing;
+	}
+	.dragging {
+		opacity: .45;
 	}
 
 	/* Pokédex */
