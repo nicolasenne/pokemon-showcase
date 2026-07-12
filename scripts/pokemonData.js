@@ -82,7 +82,12 @@ function shouldExcludeForm(slug) {
 		EXCLUDED_FORMS.has(slug) ||
 		slug.includes('-totem') ||
 		slug.endsWith('-starter') ||
-		(slug.startsWith('minior-') && slug.includes('-meteor') && slug !== 'minior-red-meteor')
+		slug.includes('-battle-bond') ||
+		(slug.startsWith('minior-') && slug.includes('-meteor') && slug !== 'minior-red-meteor') ||
+		(slug.startsWith('pumpkaboo-') && slug !== 'pumpkaboo-average') ||
+		(slug.startsWith('gourgeist-') && slug !== 'gourgeist-average') ||
+		slug.includes('-power-construct') ||
+		slug.endsWith('-own-tempo')
 	);
 }
 

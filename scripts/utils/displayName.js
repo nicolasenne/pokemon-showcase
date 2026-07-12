@@ -22,11 +22,11 @@ export function formatPokemonName(name) {
 
 	if (name.startsWith('tauros-paldea')) {
 		if (name.includes('blaze')) {
-			return 'Tauros (Paldean Blaze Breed)';
+			return 'Tauros (Paldean Blaze)';
 		}
 
 		if (name.includes('aqua')) {
-			return 'Tauros (Paldean Aqua Breed)';
+			return 'Tauros (Paldean Aqua)';
 		}
 
 		return 'Tauros (Paldean)';
@@ -42,6 +42,22 @@ export function formatPokemonName(name) {
 
 	if (name === 'tatsugiri-stretchy-mega') {
 		return 'Mega Tatsugiri';
+	}
+
+	if (name === 'zygarde-50') {
+		return 'Zygarde';
+	}
+
+	if (name === 'zygarde-10') {
+		return 'Zygarde 10%';
+	}
+
+	if (name.endsWith('-standard')) {
+		return formatPokemonName(name.replace('-standard', ''));
+	}
+
+	if (name.endsWith('-average')) {
+		return formatPokemonName(name.replace('-average', ''));
 	}
 
 	if (name.endsWith('-male')) {

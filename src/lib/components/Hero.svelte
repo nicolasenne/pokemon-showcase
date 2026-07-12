@@ -51,19 +51,23 @@
 		gap: 16px;
 	}
 	.hero-top h1 {
-		font-size: 1.5rem;
+		font-size: 1.8rem;
 	}
 	.hero p {
 		color: #6b7280;
 		font-size: 0.9rem;
 		margin: 0;
 	}
-	.hero .icon-button,
+	.hero .icon-button {
+		color: var(--pokemon-text);
+		cursor: pointer;
+	}
 	.hero svg {
-		color: #5f6da0;
 		fill: currentColor;
 		stroke: currentColor;
-		cursor: pointer;
+	}
+	:global(.dark) .hero .icon-button {
+		color: white;
 	}
 
 	@media (max-width: 600px) {

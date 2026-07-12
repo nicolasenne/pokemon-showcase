@@ -4620,8 +4620,8 @@
     "baseId": 128,
     "formId": 2,
     "isDefault": false,
-    "speciesName": "Tauros (Paldean Blaze Breed)",
-    "displayName": "Tauros (Paldean Blaze Breed)",
+    "speciesName": "Tauros (Paldean Blaze)",
+    "displayName": "Tauros (Paldean Blaze)",
     "types": [
       "fighting",
       "fire"
@@ -4645,8 +4645,8 @@
     "baseId": 128,
     "formId": 3,
     "isDefault": false,
-    "speciesName": "Tauros (Paldean Aqua Breed)",
-    "displayName": "Tauros (Paldean Aqua Breed)",
+    "speciesName": "Tauros (Paldean Aqua)",
+    "displayName": "Tauros (Paldean Aqua)",
     "types": [
       "fighting",
       "water"
@@ -16713,8 +16713,8 @@
     "baseId": 555,
     "formId": 0,
     "isDefault": true,
-    "speciesName": "Darmanitan Standard",
-    "displayName": "Darmanitan Standard",
+    "speciesName": "Darmanitan",
+    "displayName": "Darmanitan",
     "types": [
       "fire"
     ],
@@ -16760,8 +16760,8 @@
     "baseId": 555,
     "formId": 2,
     "isDefault": false,
-    "speciesName": "Darmanitan Galar Standard",
-    "displayName": "Darmanitan Galar Standard",
+    "speciesName": "Darmanitan (Galarian)",
+    "displayName": "Darmanitan (Galarian)",
     "types": [
       "ice"
     ],
@@ -19655,33 +19655,10 @@
     "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/658.png"
   },
   {
-    "id": 10116,
-    "slug": "greninja-battle-bond",
-    "baseId": 658,
-    "formId": 1,
-    "isDefault": false,
-    "speciesName": "Greninja Battle Bond",
-    "displayName": "Greninja Battle Bond",
-    "types": [
-      "water",
-      "dark"
-    ],
-    "generation": 6,
-    "region": "kalos",
-    "tags": [],
-    "isBattleOnly": false,
-    "isMega": false,
-    "formName": "battle-bond",
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10116.png",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10116.png",
-    "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/10116.png"
-  },
-  {
     "id": 10117,
     "slug": "greninja-ash",
     "baseId": 658,
-    "formId": 2,
+    "formId": 1,
     "isDefault": false,
     "speciesName": "Greninja Ash",
     "displayName": "Greninja Ash",
@@ -19706,7 +19683,7 @@
     "id": 10294,
     "slug": "greninja-mega",
     "baseId": 658,
-    "formId": 3,
+    "formId": 2,
     "isDefault": false,
     "speciesName": "Mega Greninja",
     "displayName": "Mega Greninja",
@@ -21193,8 +21170,8 @@
     "baseId": 710,
     "formId": 0,
     "isDefault": true,
-    "speciesName": "Pumpkaboo Average",
-    "displayName": "Pumpkaboo Average",
+    "speciesName": "Pumpkaboo",
+    "displayName": "Pumpkaboo",
     "types": [
       "ghost",
       "grass"
@@ -21211,82 +21188,13 @@
     "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/710.png"
   },
   {
-    "id": 10027,
-    "slug": "pumpkaboo-small",
-    "baseId": 710,
-    "formId": 1,
-    "isDefault": false,
-    "speciesName": "Pumpkaboo Small",
-    "displayName": "Pumpkaboo Small",
-    "types": [
-      "ghost",
-      "grass"
-    ],
-    "generation": 6,
-    "region": "kalos",
-    "tags": [],
-    "isBattleOnly": false,
-    "isMega": false,
-    "formName": "small",
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10027.png",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10027.png",
-    "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/10027.png"
-  },
-  {
-    "id": 10028,
-    "slug": "pumpkaboo-large",
-    "baseId": 710,
-    "formId": 2,
-    "isDefault": false,
-    "speciesName": "Pumpkaboo Large",
-    "displayName": "Pumpkaboo Large",
-    "types": [
-      "ghost",
-      "grass"
-    ],
-    "generation": 6,
-    "region": "kalos",
-    "tags": [],
-    "isBattleOnly": false,
-    "isMega": false,
-    "formName": "large",
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10028.png",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10028.png",
-    "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/10028.png"
-  },
-  {
-    "id": 10029,
-    "slug": "pumpkaboo-super",
-    "baseId": 710,
-    "formId": 3,
-    "isDefault": false,
-    "speciesName": "Pumpkaboo Super",
-    "displayName": "Pumpkaboo Super",
-    "types": [
-      "ghost",
-      "grass"
-    ],
-    "generation": 6,
-    "region": "kalos",
-    "tags": [],
-    "isBattleOnly": false,
-    "isMega": false,
-    "formName": "super",
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10029.png",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10029.png",
-    "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/10029.png"
-  },
-  {
     "id": 711,
     "slug": "gourgeist-average",
     "baseId": 711,
     "formId": 0,
     "isDefault": true,
-    "speciesName": "Gourgeist Average",
-    "displayName": "Gourgeist Average",
+    "speciesName": "Gourgeist",
+    "displayName": "Gourgeist",
     "types": [
       "ghost",
       "grass"
@@ -21301,75 +21209,6 @@
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/711.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/711.png",
     "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/711.png"
-  },
-  {
-    "id": 10030,
-    "slug": "gourgeist-small",
-    "baseId": 711,
-    "formId": 1,
-    "isDefault": false,
-    "speciesName": "Gourgeist Small",
-    "displayName": "Gourgeist Small",
-    "types": [
-      "ghost",
-      "grass"
-    ],
-    "generation": 6,
-    "region": "kalos",
-    "tags": [],
-    "isBattleOnly": false,
-    "isMega": false,
-    "formName": "small",
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10030.png",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10030.png",
-    "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/10030.png"
-  },
-  {
-    "id": 10031,
-    "slug": "gourgeist-large",
-    "baseId": 711,
-    "formId": 2,
-    "isDefault": false,
-    "speciesName": "Gourgeist Large",
-    "displayName": "Gourgeist Large",
-    "types": [
-      "ghost",
-      "grass"
-    ],
-    "generation": 6,
-    "region": "kalos",
-    "tags": [],
-    "isBattleOnly": false,
-    "isMega": false,
-    "formName": "large",
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10031.png",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10031.png",
-    "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/10031.png"
-  },
-  {
-    "id": 10032,
-    "slug": "gourgeist-super",
-    "baseId": 711,
-    "formId": 3,
-    "isDefault": false,
-    "speciesName": "Gourgeist Super",
-    "displayName": "Gourgeist Super",
-    "types": [
-      "ghost",
-      "grass"
-    ],
-    "generation": 6,
-    "region": "kalos",
-    "tags": [],
-    "isBattleOnly": false,
-    "isMega": false,
-    "formName": "super",
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10032.png",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10032.png",
-    "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/10032.png"
   },
   {
     "id": 712,
@@ -21542,8 +21381,8 @@
     "baseId": 718,
     "formId": 0,
     "isDefault": true,
-    "speciesName": "Zygarde 50",
-    "displayName": "Zygarde 50",
+    "speciesName": "Zygarde",
+    "displayName": "Zygarde",
     "types": [
       "dragon",
       "ground"
@@ -21562,60 +21401,10 @@
     "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/718.png"
   },
   {
-    "id": 10118,
-    "slug": "zygarde-10-power-construct",
-    "baseId": 718,
-    "formId": 1,
-    "isDefault": false,
-    "speciesName": "Zygarde 10 Power Construct",
-    "displayName": "Zygarde 10 Power Construct",
-    "types": [
-      "dragon",
-      "ground"
-    ],
-    "generation": 6,
-    "region": "kalos",
-    "tags": [
-      "legendary"
-    ],
-    "isBattleOnly": false,
-    "isMega": false,
-    "formName": "10-power-construct",
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10118.png",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10118.png",
-    "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/10118.png"
-  },
-  {
-    "id": 10119,
-    "slug": "zygarde-50-power-construct",
-    "baseId": 718,
-    "formId": 2,
-    "isDefault": false,
-    "speciesName": "Zygarde 50 Power Construct",
-    "displayName": "Zygarde 50 Power Construct",
-    "types": [
-      "dragon",
-      "ground"
-    ],
-    "generation": 6,
-    "region": "kalos",
-    "tags": [
-      "legendary"
-    ],
-    "isBattleOnly": false,
-    "isMega": false,
-    "formName": "50-power-construct",
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10119.png",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10119.png",
-    "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/10119.png"
-  },
-  {
     "id": 10120,
     "slug": "zygarde-complete",
     "baseId": 718,
-    "formId": 3,
+    "formId": 1,
     "isDefault": false,
     "speciesName": "Zygarde Complete",
     "displayName": "Zygarde Complete",
@@ -21641,10 +21430,10 @@
     "id": 10181,
     "slug": "zygarde-10",
     "baseId": 718,
-    "formId": 4,
+    "formId": 2,
     "isDefault": false,
-    "speciesName": "Zygarde 10",
-    "displayName": "Zygarde 10",
+    "speciesName": "Zygarde 10%",
+    "displayName": "Zygarde 10%",
     "types": [
       "dragon",
       "ground"
@@ -21666,7 +21455,7 @@
     "id": 10301,
     "slug": "zygarde-mega",
     "baseId": 718,
-    "formId": 5,
+    "formId": 3,
     "isDefault": false,
     "speciesName": "Mega Zygarde",
     "displayName": "Mega Zygarde",
@@ -22474,28 +22263,6 @@
     "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/744.png",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/744.png",
     "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/744.png"
-  },
-  {
-    "id": 10151,
-    "slug": "rockruff-own-tempo",
-    "baseId": 744,
-    "formId": 1,
-    "isDefault": false,
-    "speciesName": "Rockruff Own Tempo",
-    "displayName": "Rockruff Own Tempo",
-    "types": [
-      "rock"
-    ],
-    "generation": 7,
-    "region": "alola",
-    "tags": [],
-    "isBattleOnly": false,
-    "isMega": false,
-    "formName": "own-tempo",
-    "hasGigantamax": false,
-    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10151.png",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10151.png",
-    "shinyImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/10151.png"
   },
   {
     "id": 745,

@@ -32,7 +32,8 @@
 
 <style>
 	:global(.dark) .back-to-top {
-		background: #374151;
+		background: white;
+		color: #374151;
 	}
 
 	.back-to-top {
@@ -54,6 +55,8 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
+
+		transition: .2s;
 
 		box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
 	}
