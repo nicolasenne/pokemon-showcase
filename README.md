@@ -1,48 +1,121 @@
-<<<<<<< HEAD
+# Pokémon Showcase
 
-# sv
+![Svelte](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)
+![SvelteKit](https://img.shields.io/badge/SvelteKit-Latest-black?logo=svelte)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2023-F7DF1E?logo=javascript&logoColor=black)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Build, customize and share your dream Pokémon team. Every trainer has one. What’s yours?
 
-## Creating a project
+> 🌐 **Live Demo:** https://nicolasenne.github.io/pokemon-showcase
 
-If you're seeing this, you've probably already done this step. Congrats!
+---
 
-```sh
-# create a new project
-npx sv create my-app
+## About
+
+Pokémon Showcase is a fan-made web application for Pokémon fans to build, customize and share their favorite teams.
+
+Browse every Pokémon, explore alternate forms, create your perfect lineup, rearrange it with drag & drop, toggle shiny sprites and share your team with a simple URL.
+
+Whether you're planning your next adventure or just showing off your favorites, this app was made to make building Pokémon teams simple and fun.
+
+---
+
+## Features
+
+- ✅ Browse every Pokémon species
+- ✅ Alternate Forms
+- ✅ Regional Variants
+- ✅ Mega Evolutions
+- ✅ Gigantamax Forms
+- ✅ Paradox Pokémon
+- ✅ Ultra Beasts
+- ✅ Search Pokémon by name
+- ✅ Filter by Type
+- ✅ Filter by Region
+- ✅ Filter by Forms
+- ✅ Filter by Groups
+- ✅ Drag & Drop team ordering
+- ✅ Toggle Shiny sprites
+- ✅ Persistent team using Local Storage
+- ✅ Share teams through URL
+- ✅ Responsive layout
+- ✅ Dark Mode
+
+---
+
+## Tech Stack
+
+### Frontend
+
+- Svelte 5
+- SvelteKit
+- JavaScript
+- CSS3
+
+### Data
+
+- PokéAPI
+
+### Deployment
+
+- GitHub Pages
+
+---
+
+## Running Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/nicolasenne/pokemon-showcase.git
 ```
 
-To recreate this project with the same configuration:
+Navigate to the project:
 
-```sh
-# recreate this project
-npx sv@0.16.1 create --template minimal --no-types --add prettier eslint tailwindcss="plugins:none" --install npm pkmn-showcase
+```bash
+cd pokemon-showcase
 ```
 
-## Developing
+Install dependencies:
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+```bash
+npm install
+```
 
-```sh
+Start the development server:
+
+```bash
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+Open your browser at:
 
-To create a production version of your app:
-
-```sh
-npm run build
+```
+http://localhost:5173
 ```
 
-You can preview the production build with `npm run preview`.
+---
 
-> # To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Project Structure
 
-# pkmn-showcase
+```
+src/
+├── components/
+├── constants/
+├── data/
+├── filters/
+├── icons/
+├── utils/
+└── routes/
+```
 
-> > > > > > > 3cd27404a3497ab86bf411654aa075b52d36bac7
+---
+
+## Credits
+
+Pokémon data is provided by **PokéAPI**.
+
+Pokémon and all related trademarks, names and images are property of Nintendo, Game Freak and The Pokémon Company.
+
+This project is a non-commercial fan application created for educational and portfolio purposes.

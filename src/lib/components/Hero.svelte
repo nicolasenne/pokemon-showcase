@@ -8,8 +8,8 @@
 <header class="hero">
 	<div class="hero-top">
 		<div>
-			<h1>Pokémon Team Showcase</h1>
-			<p>A modern Pokémon Team Builder with advanced filters, forms, regions and shareable teams.</p>
+			<h1>Pokémon Showcase</h1>
+			<p>Build, customize and share your dream Pokémon team. Every trainer has one. What’s yours?</p>
 		</div>
 		<div class="hero-links">
 			<a

@@ -211,7 +211,8 @@
 
 <!-- Head -->
 <svelte:head>
-	<title>Pokémon Team Showcase | Your Personal Pokémon Team Builder</title>
+	<title>Pokémon Showcase | Build & Share Your Pokémon Team</title>
+	<meta name="description" content="Build, customize and share your ideal Pokémon team. Browse every Pokémon, regional forms, Mega Evolutions, Gigantamax, Paradox Pokémon and more.">
 </svelte:head>
 
 <div class="app-container" class:dark={isDarkMode}>

@@ -7,8 +7,7 @@
 	</p>
 
 	<p class="copyright">
-		Pokémon and Pokémon character names are trademarks of Nintendo, Game Freak and The Pokémon
-		Company. This project is unofficial and created for educational purposes.
+		Pokémon © Nintendo / Game Freak / The Pokémon Company.
 	</p>
 </footer>
 
