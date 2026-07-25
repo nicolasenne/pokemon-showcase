@@ -8,8 +8,9 @@
 	// Constants & Filters
 	import { MAX_TEAM_SIZE } from '$lib/constants/team';
 	import { matchesForm } from '$lib/filters/forms';
+	import { matchesGame } from '$lib/filters/games';
 	import { matchesGroup } from '$lib/filters/groups';
-	import { matchesRegion } from '$lib/filters/regions.js';
+	import { matchesRegion } from '$lib/filters/regions';
 
 	// Utils
 	import { saveTeam, loadTeam, saveTheme, loadTheme } from '$lib/utils/storage';
@@ -34,6 +35,7 @@
 	let selectedRegion = $state('all');
 	let selectedForm = $state('all');
 	let selectedGroup = $state('all');
+	let selectedGame = $state('all');
 	let isDarkMode = $state(false);
 	let loaded = $state(false);
 
@@ -84,7 +86,8 @@
 				matchesType &&
 				matchesRegion(pokemon, selectedRegion) &&
 				matchesForm(pokemon, selectedForm) &&
-				matchesGroup(pokemon, selectedGroup)
+				matchesGroup(pokemon, selectedGroup) &&
+				matchesGame(pokemon, selectedGame)
 			);
 		})
 	);
@@ -92,7 +95,8 @@
 		selectedType !== 'all' ||
 		selectedRegion !== 'all' ||
 		selectedForm !== 'all' ||
-		selectedGroup !== 'all'
+		selectedGroup !== 'all' ||
+		selectedGame !== 'all'
 	);
 
 	// ─────────────────────────────────────
@@ -199,6 +203,7 @@
 		selectedRegion = 'all';
 		selectedForm = 'all';
 		selectedGroup = 'all';
+		selectedGame = 'all';
 	}
 
 	// ─────────────────────────────────────
@@ -242,6 +247,7 @@
 			bind:selectedRegion
 			bind:selectedGroup
 			bind:selectedForm
+			bind:selectedGame
 			{hasActiveFilters}
 			onClear={clearFilters}
 		/>

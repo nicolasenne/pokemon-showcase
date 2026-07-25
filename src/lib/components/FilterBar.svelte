@@ -2,18 +2,20 @@
 	import Search from './Search.svelte';
 	import ChevronDown from '$lib/icons/ChevronDown.svelte';
 
+	import { FORM_OPTIONS } from '$lib/filters/forms';
+	import { GAMES } from '$lib/constants/games';
+	import { GROUP_OPTIONS } from '$lib/filters/groups';
 	import { REGIONS } from '$lib/constants/regions';
 	import { POKEMON_TYPES } from '$lib/constants/types';
-	import { FORM_OPTIONS } from '$lib/filters/forms';
-	import { GROUP_OPTIONS } from '$lib/filters/groups';
 
 	let {
 		search = $bindable(),
 
-		selectedType = $bindable(),
-		selectedRegion = $bindable(),
-		selectedGroup = $bindable(),
 		selectedForm = $bindable(),
+		selectedGame = $bindable(),
+		selectedGroup = $bindable(),
+		selectedRegion = $bindable(),
+		selectedType = $bindable(),
 
 		hasActiveFilters,
 		onClear
@@ -87,6 +89,26 @@
 				{#each FORM_OPTIONS as form (form.value)}
 					<option value={form.value}>
 						{form.label}
+					</option>
+				{/each}
+			</select>
+
+			<span class="arrow">
+				<ChevronDown />
+			</span>
+		</div>
+
+		<!-- Games -->
+		<div
+			class:selected={selectedGame !== 'all'}
+			class="select-wrapper"
+		>
+			<select bind:value={selectedGame}>
+				<option value="all">All Games</option>
+
+				{#each GAMES as game (game.id)}
+					<option value={game.id}>
+						{game.label}
 					</option>
 				{/each}
 			</select>
@@ -189,6 +211,15 @@
 		.pokedex-filters {
 			flex-direction: column;
 			align-items: stretch;
+		}
+
+		.type-filter {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.type-filter select {
+			min-width: 100%;
 		}
 	}
 

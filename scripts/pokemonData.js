@@ -17,6 +17,8 @@ const API = {
 	species: (id) => `https://pokeapi.co/api/v2/pokemon-species/${id}`
 };
 
+const POKEDEX_CACHE = new Map();
+
 const REGION_BY_GENERATION = {
 	'generation-i': 'kanto',
 	'generation-ii': 'johto',
@@ -161,6 +163,10 @@ function dedupeBattleOnlyForms(pokemon) {
 async function getSpecies(id) {
 	const data = await fetchJson(API.species(id));
 
+	const versions = await getVersionsFromPokedexes(
+		data.pokedex_numbers.map((entry) => entry.pokedex)
+	);
+
 	const tags = [];
 
 	if (data.is_baby) {
@@ -183,6 +189,7 @@ async function getSpecies(id) {
 		id,
 		generation: GENERATION_NUMBER[data.generation.name],
 		region,
+		versions,
 		tags,
 
 		varieties: data.varieties
@@ -243,6 +250,8 @@ async function getPokemonDetails(url, species, formId, isDefault) {
 
 		types: data.types.map((type) => type.type.name),
 
+		versions: species.versions,
+
 		generation: species.generation,
 		region: species.region,
 
@@ -290,6 +299,27 @@ async function getPokemonVarietiesDetails(id) {
 	).filter(Boolean);
 
 	return dedupeBattleOnlyForms(pokemon);
+}
+
+async function getVersionsFromPokedexes(pokedexes) {
+	const versions = new Set();
+
+	for (const pokedex of pokedexes) {
+		let data = POKEDEX_CACHE.get(pokedex.url);
+
+		if (!data) {
+			data = await fetchJson(pokedex.url);
+			POKEDEX_CACHE.set(pokedex.url, data);
+		}
+
+		for (const versionGroup of data.version_groups) {
+			const group = await fetchJson(versionGroup.url);
+
+			group.versions.forEach((version) => versions.add(version.name));
+		}
+	}
+
+	return [...versions];
 }
 
 async function main() {
